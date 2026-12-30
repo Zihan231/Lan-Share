@@ -1,10 +1,12 @@
-import { ChevronDown, Crown, Loader2, Lock, ShieldCheck, TriangleAlert, Users } from 'lucide-react';
+import { ChevronDown, Crown, Loader2, Lock, RefreshCw, ShieldCheck, TriangleAlert, Users } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { DEFAULT_ROOM_ID } from '@lanshare/shared';
 import { Button, Pill, Switch } from '../components/common/ui';
 import { Logo } from '../components/layout/Sidebar';
 import { engine } from '../services/app/Engine';
 import { useApp } from '../stores/app';
+import { cx } from '../components/common/ui';
+import { newRoomCode, normalizeRoomCode, roomFromUrl } from '../utils/room';
 
 const isTouch = typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches;
 
@@ -18,7 +20,13 @@ export function JoinPage() {
   const fp = useApp((s) => s.identity?.fingerprint);
   const [name, setName] = useState(savedName);
   const [open, setOpen] = useState(false);
-  const [room, setRoom] = useState(DEFAULT_ROOM_ID);
+  const publicMode = useApp((s) => s.publicMode);
+  const urlRoom = roomFromUrl();
+  const [room, setRoom] = useState(urlRoom || DEFAULT_ROOM_ID);
+  // Public server: no shared lobby. You either create a room (random code to share) or join one by its code.
+  const [tab, setTab] = useState<'create' | 'join'>(urlRoom ? 'join' : 'create');
+  const [created, setCreated] = useState(newRoomCode);
+  const [joinCode, setJoinCode] = useState(urlRoom);
   const [password, setPassword] = useState('');
   const [approval, setApproval] = useState(false);
 
@@ -30,9 +38,9 @@ export function JoinPage() {
     e.preventDefault();
     void engine.join({
       name,
-      roomId: room,
+      roomId: publicMode ? (tab === 'create' ? created : normalizeRoomCode(joinCode)) : room,
       password: password || undefined,
-      requireApproval: isHost ? approval : undefined,
+      requireApproval: (isHost || (publicMode && tab === 'create')) ? approval : undefined,
     });
   };
 
@@ -52,7 +60,7 @@ export function JoinPage() {
                 </Pill>
               )}
             </div>
-            <p className="text-sm text-muted">Chat and share files on this network. No internet needed.</p>
+            <p className="text-sm text-muted">{publicMode ? 'Private rooms. Files go straight between devices and are never stored.' : 'Chat and share files on this network. No internet needed.'}</p>
           </div>
         </div>
 
@@ -76,29 +84,57 @@ export function JoinPage() {
           data-testid="join-name"
         />
 
+        {publicMode && (
+          <div className="mt-4">
+            <div className="grid grid-cols-2 gap-1 rounded-xl bg-surface-2 p-1" role="tablist">
+              {(['create', 'join'] as const).map((t) => (
+                <button key={t} type="button" role="tab" aria-selected={tab === t} onClick={() => setTab(t)} data-testid={`tab-${t}`} className={cx('min-h-11 rounded-lg text-sm font-semibold transition-colors', tab === t ? 'bg-surface text-brand shadow-sm' : 'text-muted')}>
+                  {t === 'create' ? 'Create a room' : 'Join with code'}
+                </button>
+              ))}
+            </div>
+            {tab === 'create' ? (
+              <div className="mt-3 rounded-xl bg-surface-2 p-4">
+                <div className="text-xs font-medium text-muted">Your room code. Share it (or the invite link inside) with the people you want.</div>
+                <div className="mt-2 flex items-center gap-2">
+                  <code className="flex-1 select-all rounded-lg bg-surface px-3 py-2.5 text-center font-mono text-xl font-bold tracking-widest" data-testid="room-code">{created}</code>
+                  <button type="button" aria-label="New code" title="New code" onClick={() => setCreated(newRoomCode())} className="inline-flex h-11 w-11 items-center justify-center rounded-lg bg-surface hover:bg-brand-soft">
+                    <RefreshCw size={16} />
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <div className="mt-3">
+                <label htmlFor="code" className="mb-1 block text-sm font-medium">Room code</label>
+                <input id="code" required autoCapitalize="characters" autoCorrect="off" spellCheck={false} enterKeyHint="go" value={joinCode} onChange={(e) => setJoinCode(e.target.value)} placeholder="K7M2-QX9P" className="h-11 w-full rounded-lg border border-line bg-surface-2 px-3 font-mono tracking-wider uppercase outline-none focus:border-brand" data-testid="join-code" />
+              </div>
+            )}
+          </div>
+        )}
+
         <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} className="-ml-1 mt-2 flex min-h-11 items-center gap-1 rounded-lg px-1 text-sm font-medium text-brand">
           <ChevronDown size={16} className={open ? 'rotate-180 transition-transform' : 'transition-transform'} /> Room options
         </button>
         {open && (
           <div className="mt-3 space-y-3 rounded-xl bg-surface-2 p-4">
-            <div>
+            {!publicMode && <div>
               <label htmlFor="room" className="mb-1 block text-xs font-medium text-muted">
                 Room ID
               </label>
               <input id="room" autoCapitalize="none" autoCorrect="off" spellCheck={false} enterKeyHint="next" value={room} onChange={(e) => setRoom(e.target.value)} pattern="[a-zA-Z0-9_\-]{1,48}" className="h-11 w-full rounded-lg border border-line bg-surface px-3 text-sm" data-testid="join-room" />
-            </div>
+            </div>}
             <div>
               <label htmlFor="pw" className="mb-1 flex items-center gap-1 text-xs font-medium text-muted">
-                <Lock size={12} /> {isHost ? 'Room password (optional)' : 'Room password (if locked by host)'}
+                <Lock size={12} /> {isHost || (publicMode && tab === 'create') ? 'Room password (optional)' : 'Room password (if the room is locked)'}
               </label>
               <input id="pw" type="password" autoComplete="off" autoCapitalize="none" autoCorrect="off" enterKeyHint="go" value={password} onChange={(e) => setPassword(e.target.value)} className="h-11 w-full rounded-lg border border-line bg-surface px-3 text-sm" data-testid="join-password" />
               <p className="mt-1 text-[11px] text-muted">
-                {isHost
+                {isHost || (publicMode && tab === 'create')
                   ? 'As the host, you can set a password here or change/remove it anytime inside Settings.'
                   : 'Only needed if the host has locked this room with a password.'}
               </p>
             </div>
-            {isHost && (
+            {(isHost || (publicMode && tab === 'create')) && (
               <label className="flex min-h-11 items-center justify-between gap-3 text-sm">
                 <span>
                   Require approval for new people
@@ -127,7 +163,7 @@ export function JoinPage() {
               <Loader2 size={18} className="animate-spin" /> Joining…
             </>
           ) : (
-            'Join room'
+            publicMode && tab === 'create' ? 'Create room' : 'Join room'
           )}
         </Button>
 

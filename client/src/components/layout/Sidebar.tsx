@@ -3,6 +3,7 @@ import { useMemo, useState } from 'react';
 import { useApp, set, type Panel } from '../../stores/app';
 import { engine } from '../../services/app/Engine';
 import { encodeQr } from '../../utils/qr';
+import { inviteLink } from '../../utils/room';
 import { canNativeShare, copyText, nativeShareInvite, whatsappInviteUrl } from '../../utils/share';
 import { cx } from '../common/ui';
 import { PeerList } from '../peers/PeerList';
@@ -75,7 +76,8 @@ export function InviteBlock({ className }: { className?: string }) {
   const lanUrls = useApp((s) => s.lanUrls);
   const [copied, setCopied] = useState(false);
   const [showQr, setShowQr] = useState(false);
-  const addr = lanUrls[0] ?? location.origin;
+  const roomId = useApp((s) => s.room?.id);
+  const addr = inviteLink(lanUrls[0] ?? location.origin, roomId);
   const qrMatrix = useMemo(() => (showQr ? encodeQr(addr) : null), [showQr, addr]);
   const btn = 'inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-surface-2 hover:bg-brand-soft pointer-coarse:h-11 pointer-coarse:w-11';
 
@@ -89,8 +91,14 @@ export function InviteBlock({ className }: { className?: string }) {
   return (
     <div className={cx('p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]', className)}>
       <div className="mb-1 flex items-center gap-1.5 text-xs text-muted">
-        <Wifi size={13} /> Invite devices on this network
+        <Wifi size={13} /> Invite people to this room
       </div>
+      {roomId && roomId !== 'lanshare' && (
+        <div className="mb-2 flex items-center justify-between gap-2 rounded-md bg-surface-2 px-2 py-1.5 text-xs pointer-coarse:py-2.5">
+          <span className="text-muted">Room code</span>
+          <code className="select-all font-mono text-sm font-bold tracking-widest" data-testid="room-code-display">{roomId}</code>
+        </div>
+      )}
       <div className="flex items-center gap-2">
         <code className="min-w-0 flex-1 truncate rounded-md bg-surface-2 px-2 py-1.5 text-xs pointer-coarse:py-3 select-all" data-testid="lan-address" title={addr}>
           {addr}

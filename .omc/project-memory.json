@@ -203,8 +203,8 @@
     },
     {
       "path": "client/src/pages/JoinPage.tsx",
-      "accessCount": 1,
-      "lastAccessed": 1798633117290,
+      "accessCount": 1.975765466791671,
+      "lastAccessed": 1798636175303,
       "type": "file"
     },
     {
@@ -350,6 +350,12 @@
       "accessCount": 1.9999491063215915,
       "lastAccessed": 1798636154937,
       "type": "directory"
+    },
+    {
+      "path": "tests/signaling.test.ts",
+      "accessCount": 1.9999961973247813,
+      "lastAccessed": 1798636213038,
+      "type": "file"
     }
   ],
   "userDirectives": []

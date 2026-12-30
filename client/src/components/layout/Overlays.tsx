@@ -1,6 +1,7 @@
 import { CheckCircle2, Info, TriangleAlert, UserPlus, WifiOff, X } from 'lucide-react';
 import { engine } from '../../services/app/Engine';
 import { useApp } from '../../stores/app';
+import { inviteLink } from '../../utils/room';
 import { Avatar, Button, Modal, cx } from '../common/ui';
 
 export function Toasts() {
@@ -34,6 +35,7 @@ export function ConnectionBanner() {
   const signaling = useApp((s) => s.signaling);
   const peerCount = useApp((s) => Object.keys(s.peers).length);
   const lan = useApp((s) => s.lanUrls[0]);
+  const roomId = useApp((s) => s.room?.id);
   if (signaling === 'disconnected' || signaling === 'connecting') {
     return (
       <div role="status" className="flex items-center gap-2 bg-warn-soft py-2 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] text-xs text-warn" data-testid="signaling-banner">
@@ -50,7 +52,7 @@ export function ConnectionBanner() {
       <div className="break-words bg-brand-soft py-2 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] text-xs text-brand">
         <span className="hidden sm:inline">Waiting for others to join. On another device on this Wi-Fi, open </span>
         <span className="sm:hidden">Waiting for others. Open </span>
-        <b className="break-all font-mono">{lan ?? location.origin}</b>
+        <b className="break-all font-mono">{inviteLink(lan ?? location.origin, roomId)}</b>
         <span className="sm:hidden"> on another device.</span>
         <span className="hidden sm:inline">.</span>
       </div>
