@@ -66,6 +66,7 @@ export async function startServer(cfg: ServerConfig): Promise<RunningServer> {
       https: httpsPort ? ips.map((ip) => `https://${ip}:${httpsPort}`) : [],
     },
     requiresRoomPassword: !!cfg.roomPassword,
+    publicMode: cfg.publicMode,
   });
   app.get('/api/info', (req, res) => {
     res.setHeader('Cache-Control', 'no-store');

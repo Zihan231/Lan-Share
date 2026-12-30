@@ -197,8 +197,8 @@
   "hotPaths": [
     {
       "path": "",
-      "accessCount": 1.9737635025410278,
-      "lastAccessed": 1798636139230,
+      "accessCount": 2.9735229264378784,
+      "lastAccessed": 1798636154424,
       "type": "directory"
     },
     {
@@ -347,8 +347,8 @@
     },
     {
       "path": "server/src/signaling/attach.ts",
-      "accessCount": 1,
-      "lastAccessed": 1798636148593,
+      "accessCount": 1.9999491063215915,
+      "lastAccessed": 1798636154937,
       "type": "directory"
     }
   ],

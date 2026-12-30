@@ -19,5 +19,8 @@ export const LIMITS = {
 } as const;
 
 export const DEFAULT_ROOM_ID = 'lanshare';
+/** On a public server there is no shared lobby: a room is only reachable with its (unguessable) code. */
+export const MIN_PUBLIC_ROOM_ID_LEN = 8;
+export const isPublicRoomId = (id: string) => id.length >= MIN_PUBLIC_ROOM_ID_LEN && id !== DEFAULT_ROOM_ID;
 export const DEFAULT_ROOM_NAME = 'LANShare Room';
 export const PROTOCOL_VERSION = 1;

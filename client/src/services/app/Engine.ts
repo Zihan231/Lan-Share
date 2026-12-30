@@ -1,5 +1,6 @@
 import {
   DEFAULT_ROOM_ID,
+  isPublicRoomId,
   LIMITS,
   fingerprintOf,
   isId,
@@ -130,6 +131,7 @@ export class Engine {
       const urls: string[] = secure ? info.urls.https : info.urls.http;
       set({
         lanUrls: [...urls, ...(secure ? info.urls.http : info.urls.https)],
+        publicMode: !!info.publicMode,
         isHostDevice: typeof info.isHost === 'boolean' ? info.isHost : get().isHostDevice,
       });
     } catch {
@@ -142,7 +144,8 @@ export class Engine {
     const roomId = (o.roomId || DEFAULT_ROOM_ID).trim();
     const name = sanitizeName(o.name, '');
     if (!name) return set({ joinError: 'Please enter a display name.', phase: 'join' });
-    if (!validateRoomId(roomId)) return set({ joinError: 'Room ID may only contain letters, numbers, "-" and "_".', phase: 'join' });
+    if (!validateRoomId(roomId)) return set({ joinError: 'Room code may only contain letters, numbers, "-" and "_".', phase: 'join' });
+    if (get().publicMode && !isPublicRoomId(roomId)) return set({ joinError: 'Enter the room code you were given (at least 8 characters), or create a new room.', phase: 'join' });
     set({ phase: 'joining', joinError: null, joinStatus: 'connecting', name, signaling: 'connecting' });
     await this.storage.set('name', name);
     try {
