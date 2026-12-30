@@ -24,6 +24,7 @@ export function MessageList() {
   const content = useRef<HTMLDivElement>(null);
   const prevLen = useRef(0);
   const stick = useRef(true);
+  const lastTop = useRef(0);
 
   const start = Math.max(0, records.length - limit);
   const items = useMemo(() => {
@@ -61,8 +62,10 @@ export function MessageList() {
   useLayoutEffect(() => {
     const added = records.length - prevLen.current;
     prevLen.current = records.length;
-    if (stick.current) scrollToBottom();
-    else if (added > 0) setUnseen((n) => n + added);
+    if (stick.current) {
+      scrollToBottom();
+      requestAnimationFrame(() => stick.current && scrollToBottom()); // again after the browser has laid out the new rows
+    } else if (added > 0) setUnseen((n) => n + added);
   }, [records.length, events.length, scrollToBottom]);
 
   useEffect(() => {
@@ -86,10 +89,20 @@ export function MessageList() {
   const onScroll = () => {
     const el = scroller.current;
     if (!el) return;
-    const near = el.scrollHeight - el.scrollTop - el.clientHeight < 80;
-    stick.current = near;
-    setAtBottom(near);
-    if (near) setUnseen(0);
+    const top = el.scrollTop;
+    const movedUp = top < lastTop.current - 1;
+    lastTop.current = top;
+    const near = el.scrollHeight - top - el.clientHeight < 80;
+    if (near) stick.current = true;
+    // Only a real upward scroll by the user releases the pin. Content growing (history syncing in, images loading)
+    // also makes us "not near the bottom" by the time this event fires, and must not unpin: that left phones at the top.
+    else if (movedUp) stick.current = false;
+    else if (stick.current) {
+      el.scrollTop = el.scrollHeight;
+      return;
+    }
+    setAtBottom(stick.current);
+    if (stick.current) setUnseen(0);
   };
 
   return (
