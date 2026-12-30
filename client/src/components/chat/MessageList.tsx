@@ -21,6 +21,7 @@ export function MessageList() {
   const [atBottom, setAtBottom] = useState(true);
   const [unseen, setUnseen] = useState(0);
   const scroller = useRef<HTMLDivElement>(null);
+  const content = useRef<HTMLDivElement>(null);
   const prevLen = useRef(0);
   const stick = useRef(true);
 
@@ -76,6 +77,9 @@ export function MessageList() {
       if (stick.current) el.scrollTop = el.scrollHeight;
     });
     ro.observe(el);
+    // Also watch the content: images, thumbnails and file cards finish loading after the history arrives and grow the list,
+    // which would otherwise leave a newly joined user stranded partway up instead of at the latest message.
+    if (content.current) ro.observe(content.current);
     return () => ro.disconnect();
   }, []);
 
@@ -91,7 +95,7 @@ export function MessageList() {
   return (
     <div className="relative min-h-0 flex-1">
       <div ref={scroller} onScroll={onScroll} className="scroll-thin chat-bg h-full overflow-x-hidden overflow-y-auto overscroll-contain px-3 py-4 sm:px-6" role="log" aria-live="polite" aria-label="Conversation" data-testid="message-list">
-        <div className="mx-auto flex max-w-3xl flex-col gap-1.5">
+        <div ref={content} className="mx-auto flex max-w-3xl flex-col gap-1.5">
           {joining && records.length === 0 && (
             <div className="space-y-3">
               <Skeleton className="h-12 w-2/3" />
