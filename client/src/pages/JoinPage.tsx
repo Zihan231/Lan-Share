@@ -24,7 +24,7 @@ export function JoinPage() {
   const urlRoom = roomFromUrl();
   const [room, setRoom] = useState(urlRoom || DEFAULT_ROOM_ID);
   // Public server: no shared lobby. You either create a room (random code to share) or join one by its code.
-  const [tab, setTab] = useState<'create' | 'join'>(urlRoom ? 'join' : 'create');
+  const [tab, setTab] = useState<'lobby' | 'create' | 'join'>(urlRoom ? 'join' : publicMode ? 'create' : 'lobby');
   const [created, setCreated] = useState(newRoomCode);
   const [joinCode, setJoinCode] = useState(urlRoom);
   const [password, setPassword] = useState('');
@@ -38,9 +38,9 @@ export function JoinPage() {
     e.preventDefault();
     void engine.join({
       name,
-      roomId: publicMode ? (tab === 'create' ? created : normalizeRoomCode(joinCode)) : room,
+      roomId: tab === 'create' ? created : tab === 'join' ? normalizeRoomCode(joinCode) : room,
       password: password || undefined,
-      requireApproval: (isHost || (publicMode && tab === 'create')) ? approval : undefined,
+      requireApproval: (isHost || tab === 'create') ? approval : undefined,
     });
   };
 
@@ -84,12 +84,12 @@ export function JoinPage() {
           data-testid="join-name"
         />
 
-        {publicMode && (
+        {(
           <div className="mt-4">
-            <div className="grid grid-cols-2 gap-1 rounded-xl bg-surface-2 p-1" role="tablist">
-              {(['create', 'join'] as const).map((t) => (
+            <div className={cx('grid gap-1 rounded-xl bg-surface-2 p-1', publicMode ? 'grid-cols-2' : 'grid-cols-3')} role="tablist">
+              {(publicMode ? (['create', 'join'] as const) : (['lobby', 'create', 'join'] as const)).map((t) => (
                 <button key={t} type="button" role="tab" aria-selected={tab === t} onClick={() => setTab(t)} data-testid={`tab-${t}`} className={cx('min-h-11 rounded-lg text-sm font-semibold transition-colors', tab === t ? 'bg-surface text-brand shadow-sm' : 'text-muted')}>
-                  {t === 'create' ? 'Create a room' : 'Join with code'}
+                  {t === 'lobby' ? 'Lobby' : t === 'create' ? 'New room' : 'Join code'}
                 </button>
               ))}
             </div>
@@ -103,6 +103,8 @@ export function JoinPage() {
                   </button>
                 </div>
               </div>
+            ) : tab === 'lobby' ? (
+              <p className="mt-3 rounded-xl bg-surface-2 p-3 text-xs text-muted">The shared room for everyone on this network. Use “New room” for a private one.</p>
             ) : (
               <div className="mt-3">
                 <label htmlFor="code" className="mb-1 block text-sm font-medium">Room code</label>
@@ -117,7 +119,7 @@ export function JoinPage() {
         </button>
         {open && (
           <div className="mt-3 space-y-3 rounded-xl bg-surface-2 p-4">
-            {!publicMode && <div>
+            {!publicMode && tab === 'lobby' && <div>
               <label htmlFor="room" className="mb-1 block text-xs font-medium text-muted">
                 Room ID
               </label>
@@ -125,16 +127,16 @@ export function JoinPage() {
             </div>}
             <div>
               <label htmlFor="pw" className="mb-1 flex items-center gap-1 text-xs font-medium text-muted">
-                <Lock size={12} /> {isHost || (publicMode && tab === 'create') ? 'Room password (optional)' : 'Room password (if the room is locked)'}
+                <Lock size={12} /> {isHost || tab === 'create' ? 'Room password (optional)' : 'Room password (if the room is locked)'}
               </label>
               <input id="pw" type="password" autoComplete="off" autoCapitalize="none" autoCorrect="off" enterKeyHint="go" value={password} onChange={(e) => setPassword(e.target.value)} className="h-11 w-full rounded-lg border border-line bg-surface px-3 text-sm" data-testid="join-password" />
               <p className="mt-1 text-[11px] text-muted">
-                {isHost || (publicMode && tab === 'create')
+                {isHost || tab === 'create'
                   ? 'As the host, you can set a password here or change/remove it anytime inside Settings.'
                   : 'Only needed if the host has locked this room with a password.'}
               </p>
             </div>
-            {(isHost || (publicMode && tab === 'create')) && (
+            {(isHost || tab === 'create') && (
               <label className="flex min-h-11 items-center justify-between gap-3 text-sm">
                 <span>
                   Require approval for new people
@@ -163,7 +165,7 @@ export function JoinPage() {
               <Loader2 size={18} className="animate-spin" /> Joining…
             </>
           ) : (
-            publicMode && tab === 'create' ? 'Create room' : 'Join room'
+            tab === 'create' ? 'Create room' : 'Join room'
           )}
         </Button>
 

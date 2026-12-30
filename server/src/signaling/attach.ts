@@ -153,8 +153,8 @@ export function attachSignaling(servers: Array<http.Server | https.Server>, cfg:
         let room = rooms.get(req.roomId);
         if (!room) {
           if (rooms.size >= cfg.maxRooms) return fail('rate-limited');
-          // The person who creates a room sets its password/approval: the host PC on a LAN, anyone on a public server.
-          const creator = st.isHost || cfg.publicMode;
+          // Whoever creates a room sets its password/approval.
+          const creator = true;
           const initPw = cfg.roomPassword ?? (creator ? req.password || undefined : undefined);
           const initApproval = cfg.requireApproval || (creator && !!req.requireApproval);
           room = new Room(req.roomId, initPw, initApproval);
