@@ -8,7 +8,7 @@ import { TransfersView } from '../components/files/TransfersView';
 import { ChatHeader } from '../components/layout/ChatHeader';
 import { ConnectionBanner, JoinRequests } from '../components/layout/Overlays';
 import { SettingsView } from '../components/layout/SettingsView';
-import { Sidebar } from '../components/layout/Sidebar';
+import { InviteBlock, Sidebar } from '../components/layout/Sidebar';
 import { PeerList } from '../components/peers/PeerList';
 import { useMedia } from '../hooks/useMedia';
 import { set, useApp } from '../stores/app';
@@ -48,7 +48,7 @@ export function RoomPage() {
 
   const showPanel = panel !== null && !(panel === 'people' && desktop);
   const body: ReactNode =
-    panel === 'files' ? <FilesLibrary /> : panel === 'transfers' ? <TransfersView /> : panel === 'settings' ? <SettingsView /> : panel === 'people' ? <div className="p-3"><PeerList /></div> : null;
+    panel === 'files' ? <FilesLibrary /> : panel === 'transfers' ? <TransfersView /> : panel === 'settings' ? <SettingsView /> : panel === 'people' ? <div className="p-3"><PeerList /><InviteBlock className="mt-3 rounded-xl border border-line !p-3" /></div> : null;
 
   const panelEl = panel && (
     <div className="flex h-full min-h-0 flex-col bg-surface" data-testid={`panel-${panel}`}>

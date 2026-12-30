@@ -7,6 +7,7 @@ import { formatTime, nameColorFor } from '../../utils/format';
 import { FileCard } from '../files/FileCard';
 import { FileDetails, useFileEntries } from '../files/FilesLibrary';
 import { cx } from '../common/ui';
+import { copyText } from '../../utils/share';
 
 interface MenuPos {
   top?: number;
@@ -64,12 +65,8 @@ export const MessageBubble = memo(function MessageBubble({ rec, own, showName }:
   };
 
   const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(rec.text ?? '');
-      engine.toast('info', 'Copied to clipboard');
-    } catch {
-      engine.toast('error', 'Copy is blocked by the browser here; select the text manually.');
-    }
+    if (await copyText(rec.text ?? '')) engine.toast('info', 'Copied to clipboard');
+    else engine.toast('error', 'Copy is blocked by the browser here; select the text manually.');
     setMenuPos(null);
   };
 

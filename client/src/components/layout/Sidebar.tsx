@@ -1,7 +1,9 @@
-import { Check, Copy, FolderOpen, QrCode, Repeat2, Settings as SettingsIcon, Wifi } from 'lucide-react';
+import { Check, Copy, FolderOpen, MessageCircle, QrCode, Repeat2, Settings as SettingsIcon, Share2, Wifi } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { useApp, set, type Panel } from '../../stores/app';
+import { engine } from '../../services/app/Engine';
 import { encodeQr } from '../../utils/qr';
+import { canNativeShare, copyText, nativeShareInvite, whatsappInviteUrl } from '../../utils/share';
 import { cx } from '../common/ui';
 import { PeerList } from '../peers/PeerList';
 
@@ -26,16 +28,11 @@ export function Sidebar() {
   const panel = useApp((s) => s.panel);
   const signaling = useApp((s) => s.signaling);
   const activeTransfers = useApp((s) => Object.values(s.transfers).filter((t) => !['done', 'failed', 'cancelled'].includes(t.state)).length);
-  const lanUrls = useApp((s) => s.lanUrls);
-  const [copied, setCopied] = useState(false);
-  const [showQr, setShowQr] = useState(false);
   const nav: Array<{ id: Exclude<Panel, null | 'people'>; label: string; icon: typeof FolderOpen; badge?: number }> = [
     { id: 'files', label: 'Shared files', icon: FolderOpen },
     { id: 'transfers', label: 'Transfers', icon: Repeat2, badge: activeTransfers },
     { id: 'settings', label: 'Settings', icon: SettingsIcon },
   ];
-  const addr = lanUrls[0] ?? location.origin;
-  const qrMatrix = useMemo(() => (showQr ? encodeQr(addr) : null), [showQr, addr]);
 
   return (
     <div className="flex h-full flex-col">
@@ -69,55 +66,74 @@ export function Sidebar() {
       <div className="scroll-thin min-h-0 flex-1 overflow-y-auto px-2 pb-2">
         <PeerList />
       </div>
-      <div className="border-t border-line p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
-        <div className="mb-1 flex items-center gap-1.5 text-xs text-muted">
-          <Wifi size={13} /> Invite devices on this network
-        </div>
-        <div className="flex items-center gap-2">
-          <code className="min-w-0 flex-1 truncate rounded-md bg-surface-2 px-2 py-1.5 text-xs pointer-coarse:py-3" data-testid="lan-address" title={addr}>
-            {addr}
-          </code>
-          <button
-            type="button"
-            aria-label="Copy address"
-            title="Copy address"
-            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-surface-2 hover:bg-brand-soft pointer-coarse:h-11 pointer-coarse:w-11"
-            onClick={async () => {
-              try {
-                await navigator.clipboard.writeText(addr);
-                setCopied(true);
-                setTimeout(() => setCopied(false), 1500);
-              } catch {
-                /* clipboard blocked */
-              }
-            }}
-          >
-            {copied ? <Check size={14} /> : <Copy size={14} />}
+      <InviteBlock className="border-t border-line" />
+    </div>
+  );
+}
+
+export function InviteBlock({ className }: { className?: string }) {
+  const lanUrls = useApp((s) => s.lanUrls);
+  const [copied, setCopied] = useState(false);
+  const [showQr, setShowQr] = useState(false);
+  const addr = lanUrls[0] ?? location.origin;
+  const qrMatrix = useMemo(() => (showQr ? encodeQr(addr) : null), [showQr, addr]);
+  const btn = 'inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-surface-2 hover:bg-brand-soft pointer-coarse:h-11 pointer-coarse:w-11';
+
+  const copy = async () => {
+    if (await copyText(addr)) {
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1500);
+    } else engine.toast('error', 'Could not copy. Long-press the address to copy it manually.');
+  };
+
+  return (
+    <div className={cx('p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]', className)}>
+      <div className="mb-1 flex items-center gap-1.5 text-xs text-muted">
+        <Wifi size={13} /> Invite devices on this network
+      </div>
+      <div className="flex items-center gap-2">
+        <code className="min-w-0 flex-1 truncate rounded-md bg-surface-2 px-2 py-1.5 text-xs pointer-coarse:py-3 select-all" data-testid="lan-address" title={addr}>
+          {addr}
+        </code>
+        <button type="button" aria-label="Copy address" title="Copy address" className={btn} onClick={() => void copy()}>
+          {copied ? <Check size={14} /> : <Copy size={14} />}
+        </button>
+        <button
+          type="button"
+          aria-label={showQr ? 'Hide QR code' : 'Show QR code'}
+          title={showQr ? 'Hide QR code' : 'Show QR code'}
+          aria-expanded={showQr}
+          data-testid="qr-button"
+          className={cx(btn, showQr && 'bg-brand text-on-brand hover:bg-brand')}
+          onClick={() => setShowQr((v) => !v)}
+        >
+          <QrCode size={14} />
+        </button>
+      </div>
+      <div className="mt-2 flex gap-2">
+        <a
+          href={whatsappInviteUrl(addr)}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-testid="share-whatsapp"
+          className="inline-flex min-h-9 flex-1 items-center justify-center gap-2 rounded-md bg-[#25D366] px-3 text-sm font-semibold text-[#06361a] hover:brightness-95 pointer-coarse:min-h-11"
+        >
+          <MessageCircle size={16} /> Share on WhatsApp
+        </a>
+        {canNativeShare() && (
+          <button type="button" aria-label="Share via other apps" title="Share via other apps" data-testid="share-native" className={btn} onClick={() => void nativeShareInvite(addr)}>
+            <Share2 size={14} />
           </button>
-          <button
-            type="button"
-            aria-label={showQr ? 'Hide QR code' : 'Show QR code'}
-            title={showQr ? 'Hide QR code' : 'Show QR code'}
-            aria-expanded={showQr}
-            data-testid="qr-button"
-            className={cx(
-              'inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md transition-colors pointer-coarse:h-11 pointer-coarse:w-11',
-              showQr ? 'bg-brand text-on-brand' : 'bg-surface-2 hover:bg-brand-soft',
-            )}
-            onClick={() => setShowQr((v) => !v)}
-          >
-            <QrCode size={14} />
-          </button>
-        </div>
-        {showQr && qrMatrix && (
-          <div className="mt-2.5 flex flex-col items-center rounded-xl bg-surface-2 p-3" data-testid="qr-code">
-            <div className="rounded-lg bg-white p-2 shadow-sm">
-              <QrSvg matrix={qrMatrix} size={156} />
-            </div>
-            <p className="mt-2 text-center text-[11px] text-muted">Scan with your phone camera on the same Wi-Fi</p>
-          </div>
         )}
       </div>
+      {showQr && qrMatrix && (
+        <div className="mt-2.5 flex flex-col items-center rounded-xl bg-surface-2 p-3" data-testid="qr-code">
+          <div className="rounded-lg bg-white p-2 shadow-sm">
+            <QrSvg matrix={qrMatrix} size={156} />
+          </div>
+          <p className="mt-2 text-center text-[11px] text-muted">Scan with your phone camera on the same Wi-Fi</p>
+        </div>
+      )}
     </div>
   );
 }

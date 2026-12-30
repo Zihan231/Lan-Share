@@ -7,6 +7,7 @@ import { FILE_KIND_LABEL, fileKind, formatBytes, formatTime, formatDay, type Fil
 import { Button, EmptyState, Modal, Pill } from '../common/ui';
 import { FileCard, availabilityInfo } from './FileCard';
 import { FileIcon } from './FileIcon';
+import { copyText } from '../../utils/share';
 
 interface Entry {
   meta: FileMeta;
@@ -167,7 +168,7 @@ export function FileDetails({ entry, identical, onClose }: { entry: Entry; ident
         </dt>
         <dd className="font-mono text-xs break-all">
           {meta.sha256}{' '}
-          <button type="button" aria-label="Copy checksum" className="ml-1 inline-flex h-8 w-8 items-center justify-center align-middle text-muted hover:text-ink" onClick={() => void navigator.clipboard?.writeText(meta.sha256)}>
+          <button type="button" aria-label="Copy checksum" className="ml-1 inline-flex h-8 w-8 items-center justify-center align-middle text-muted hover:text-ink" onClick={() => void copyText(meta.sha256)}>
             <Copy size={13} />
           </button>
         </dd>
