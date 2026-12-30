@@ -1,0 +1,199 @@
+{
+  "version": "1.0.0",
+  "lastScanned": 1798632743398,
+  "projectRoot": "d:\\Zihan\\Lan Share",
+  "techStack": {
+    "languages": [
+      {
+        "name": "JavaScript/TypeScript",
+        "version": null,
+        "confidence": "high",
+        "markers": [
+          "package.json"
+        ]
+      }
+    ],
+    "frameworks": [
+      {
+        "name": "vitest",
+        "version": "3.0.0",
+        "category": "testing"
+      }
+    ],
+    "packageManager": "npm",
+    "runtime": null
+  },
+  "build": {
+    "buildCommand": "npm run build",
+    "testCommand": "npm test",
+    "lintCommand": null,
+    "devCommand": "npm run dev",
+    "scripts": {
+      "dev": "concurrently -n server,client -c blue,green \"npm run dev -w server\" \"npm run dev -w client\"",
+      "build": "npm run build -w client && npm run typecheck -w server",
+      "start": "npm run start -w server",
+      "typecheck": "npm run typecheck -w shared && npm run typecheck -w server && npm run typecheck -w client",
+      "test": "vitest run",
+      "test:e2e": "node tests/e2e/run.mjs"
+    }
+  },
+  "conventions": {
+    "namingStyle": null,
+    "importStyle": null,
+    "testPattern": "*.test.ts",
+    "fileOrganization": null
+  },
+  "structure": {
+    "isMonorepo": true,
+    "workspaces": [
+      "shared",
+      "server",
+      "client"
+    ],
+    "mainDirectories": [
+      "docs",
+      "scripts",
+      "tests"
+    ],
+    "gitBranches": {
+      "defaultBranch": "main",
+      "branchingStrategy": null
+    }
+  },
+  "customNotes": [],
+  "directoryMap": {
+    "client": {
+      "path": "client",
+      "purpose": null,
+      "fileCount": 4,
+      "lastAccessed": 1798632743076,
+      "keyFiles": [
+        "index.html",
+        "package.json",
+        "tsconfig.json",
+        "vite.config.ts"
+      ]
+    },
+    "docs": {
+      "path": "docs",
+      "purpose": "Documentation",
+      "fileCount": 1,
+      "lastAccessed": 1798632743080,
+      "keyFiles": [
+        "ARCHITECTURE.md"
+      ]
+    },
+    "scripts": {
+      "path": "scripts",
+      "purpose": "Build/utility scripts",
+      "fileCount": 1,
+      "lastAccessed": 1798632743093,
+      "keyFiles": [
+        "Launcher.cs"
+      ]
+    },
+    "server": {
+      "path": "server",
+      "purpose": null,
+      "fileCount": 2,
+      "lastAccessed": 1798632743095,
+      "keyFiles": [
+        "package.json",
+        "tsconfig.json"
+      ]
+    },
+    "shared": {
+      "path": "shared",
+      "purpose": null,
+      "fileCount": 2,
+      "lastAccessed": 1798632743096,
+      "keyFiles": [
+        "package.json",
+        "tsconfig.json"
+      ]
+    },
+    "tests": {
+      "path": "tests",
+      "purpose": "Test files",
+      "fileCount": 5,
+      "lastAccessed": 1798632743097,
+      "keyFiles": [
+        "mesh.test.ts",
+        "protocol.test.ts",
+        "signaling.test.ts",
+        "sync.test.ts",
+        "transfer.test.ts"
+      ]
+    },
+    "client\\dist": {
+      "path": "client\\dist",
+      "purpose": "Distribution/build output",
+      "fileCount": 3,
+      "lastAccessed": 1798632743098,
+      "keyFiles": [
+        "favicon.svg",
+        "index.html",
+        "theme-init.js"
+      ]
+    },
+    "client\\node_modules": {
+      "path": "client\\node_modules",
+      "purpose": "Dependencies",
+      "fileCount": 0,
+      "lastAccessed": 1798632743099,
+      "keyFiles": []
+    },
+    "client\\public": {
+      "path": "client\\public",
+      "purpose": "Public files",
+      "fileCount": 2,
+      "lastAccessed": 1798632743100,
+      "keyFiles": [
+        "favicon.svg",
+        "theme-init.js"
+      ]
+    },
+    "client\\src": {
+      "path": "client\\src",
+      "purpose": "Source code",
+      "fileCount": 4,
+      "lastAccessed": 1798632743101,
+      "keyFiles": [
+        "App.tsx",
+        "index.css",
+        "main.tsx"
+      ]
+    },
+    "server\\src": {
+      "path": "server\\src",
+      "purpose": "Source code",
+      "fileCount": 5,
+      "lastAccessed": 1798632743106,
+      "keyFiles": [
+        "app.ts",
+        "config.ts",
+        "index.ts"
+      ]
+    },
+    "shared\\src": {
+      "path": "shared\\src",
+      "purpose": "Source code",
+      "fileCount": 1,
+      "lastAccessed": 1798632743106,
+      "keyFiles": [
+        "index.ts"
+      ]
+    },
+    "tests\\helpers": {
+      "path": "tests\\helpers",
+      "purpose": "Helper functions",
+      "fileCount": 1,
+      "lastAccessed": 1798632743109,
+      "keyFiles": [
+        "memory.ts"
+      ]
+    }
+  },
+  "hotPaths": [],
+  "userDirectives": []
+}

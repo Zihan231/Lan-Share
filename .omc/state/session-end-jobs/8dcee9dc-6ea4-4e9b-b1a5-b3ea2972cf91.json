@@ -1,0 +1,240 @@
+{
+  "version": 1,
+  "jobId": "3a81ac1f-3f6c-4697-8ac1-4603c317690e",
+  "sessionId": "8dcee9dc-6ea4-4e9b-b1a5-b3ea2972cf91",
+  "scopeKey": "635a1015635452654e3e57ded789f0211fdc41fbdb84a2cf81f1f69d75e9cb29",
+  "revision": 4,
+  "createdAt": "2026-12-30T12:12:26.929Z",
+  "updatedAt": "2026-12-30T12:12:28.481Z",
+  "producerGraceExpiresAt": "2026-12-30T12:12:56.930Z",
+  "bestEffortDeadlineAt": "2026-12-30T12:13:49.930Z",
+  "producers": {
+    "core": {
+      "state": "prepared",
+      "intentKey": "45e3411688721ef7b11f2593a5b8379f84cc54d89c3b526ef7a9da78ab246597",
+      "payloadDigest": "45e3411688721ef7b11f2593a5b8379f84cc54d89c3b526ef7a9da78ab246597"
+    },
+    "wiki": {
+      "state": "no-op",
+      "sealedAt": "2026-12-30T12:12:26.976Z",
+      "sealedBy": "wiki-producer"
+    }
+  },
+  "actions": {
+    "foreground-cleanup": {
+      "class": "required",
+      "phase": "deferred-required",
+      "status": "pending",
+      "attempts": 0,
+      "idempotencyKey": "457450d5a31104efc2697dcb49d7c0f727d4cb166cd6c3bb771f57ccb3142d27",
+      "payload": {
+        "transcriptPath": "C:\\Users\\User\\.claude\\projects\\d--Zihan-Lan-Share\\8dcee9dc-6ea4-4e9b-b1a5-b3ea2972cf91.jsonl",
+        "cwd": "d:\\Zihan\\Lan Share",
+        "reason": "other",
+        "input": {
+          "session_id": "8dcee9dc-6ea4-4e9b-b1a5-b3ea2972cf91",
+          "transcript_path": "C:\\Users\\User\\.claude\\projects\\d--Zihan-Lan-Share\\8dcee9dc-6ea4-4e9b-b1a5-b3ea2972cf91.jsonl",
+          "cwd": "d:\\Zihan\\Lan Share",
+          "scratchpad_dir": "C:\\Users\\User\\AppData\\Local\\Temp\\claude\\s\\078004737111\\scratchpad",
+          "hook_event_name": "SessionEnd",
+          "reason": "other"
+        },
+        "initialTeamNames": [],
+        "openClawRouting": {}
+      },
+      "budgetMs": 9000
+    },
+    "wiki-capture": {
+      "class": "required",
+      "phase": "deferred-required",
+      "status": "completed",
+      "attempts": 0,
+      "idempotencyKey": "45b927f8565e0afd84a55ae056bf44eb8d0041cd27752ea3e7815cf83e10638c",
+      "payload": {
+        "transcriptPath": "C:\\Users\\User\\.claude\\projects\\d--Zihan-Lan-Share\\8dcee9dc-6ea4-4e9b-b1a5-b3ea2972cf91.jsonl",
+        "cwd": "d:\\Zihan\\Lan Share",
+        "reason": "other",
+        "input": {
+          "session_id": "8dcee9dc-6ea4-4e9b-b1a5-b3ea2972cf91",
+          "transcript_path": "C:\\Users\\User\\.claude\\projects\\d--Zihan-Lan-Share\\8dcee9dc-6ea4-4e9b-b1a5-b3ea2972cf91.jsonl",
+          "cwd": "d:\\Zihan\\Lan Share",
+          "scratchpad_dir": "C:\\Users\\User\\AppData\\Local\\Temp\\claude\\s\\078004737111\\scratchpad",
+          "hook_event_name": "SessionEnd",
+          "reason": "other"
+        },
+        "initialTeamNames": [],
+        "openClawRouting": {}
+      },
+      "budgetMs": 9000,
+      "completedAt": "2026-12-30T12:12:26.976Z"
+    },
+    "team-cleanup": {
+      "class": "required",
+      "phase": "deferred-required",
+      "status": "pending",
+      "attempts": 0,
+      "idempotencyKey": "13d778cd5246717bbf9dd917052f0a3928da840d8856ce5c9be0e9b8c23de4ce",
+      "payload": {
+        "transcriptPath": "C:\\Users\\User\\.claude\\projects\\d--Zihan-Lan-Share\\8dcee9dc-6ea4-4e9b-b1a5-b3ea2972cf91.jsonl",
+        "cwd": "d:\\Zihan\\Lan Share",
+        "reason": "other",
+        "input": {
+          "session_id": "8dcee9dc-6ea4-4e9b-b1a5-b3ea2972cf91",
+          "transcript_path": "C:\\Users\\User\\.claude\\projects\\d--Zihan-Lan-Share\\8dcee9dc-6ea4-4e9b-b1a5-b3ea2972cf91.jsonl",
+          "cwd": "d:\\Zihan\\Lan Share",
+          "scratchpad_dir": "C:\\Users\\User\\AppData\\Local\\Temp\\claude\\s\\078004737111\\scratchpad",
+          "hook_event_name": "SessionEnd",
+          "reason": "other"
+        },
+        "initialTeamNames": [],
+        "openClawRouting": {}
+      },
+      "budgetMs": 9000
+    },
+    "python-cleanup": {
+      "class": "required",
+      "phase": "deferred-required",
+      "status": "pending",
+      "attempts": 0,
+      "idempotencyKey": "ec47e4fd2433c4300c0ea41831df138f9dc79a43ff5f9048ded3ec7d5e645986",
+      "payload": {
+        "transcriptPath": "C:\\Users\\User\\.claude\\projects\\d--Zihan-Lan-Share\\8dcee9dc-6ea4-4e9b-b1a5-b3ea2972cf91.jsonl",
+        "cwd": "d:\\Zihan\\Lan Share",
+        "reason": "other",
+        "input": {
+          "session_id": "8dcee9dc-6ea4-4e9b-b1a5-b3ea2972cf91",
+          "transcript_path": "C:\\Users\\User\\.claude\\projects\\d--Zihan-Lan-Share\\8dcee9dc-6ea4-4e9b-b1a5-b3ea2972cf91.jsonl",
+          "cwd": "d:\\Zihan\\Lan Share",
+          "scratchpad_dir": "C:\\Users\\User\\AppData\\Local\\Temp\\claude\\s\\078004737111\\scratchpad",
+          "hook_event_name": "SessionEnd",
+          "reason": "other"
+        },
+        "initialTeamNames": [],
+        "openClawRouting": {}
+      },
+      "budgetMs": 9000
+    },
+    "reply-cleanup": {
+      "class": "required",
+      "phase": "deferred-required",
+      "status": "pending",
+      "attempts": 0,
+      "idempotencyKey": "74987e1cad8732a730b20ca81704941111dc395c90c45cb05ce5709690f51c08",
+      "payload": {
+        "transcriptPath": "C:\\Users\\User\\.claude\\projects\\d--Zihan-Lan-Share\\8dcee9dc-6ea4-4e9b-b1a5-b3ea2972cf91.jsonl",
+        "cwd": "d:\\Zihan\\Lan Share",
+        "reason": "other",
+        "input": {
+          "session_id": "8dcee9dc-6ea4-4e9b-b1a5-b3ea2972cf91",
+          "transcript_path": "C:\\Users\\User\\.claude\\projects\\d--Zihan-Lan-Share\\8dcee9dc-6ea4-4e9b-b1a5-b3ea2972cf91.jsonl",
+          "cwd": "d:\\Zihan\\Lan Share",
+          "scratchpad_dir": "C:\\Users\\User\\AppData\\Local\\Temp\\claude\\s\\078004737111\\scratchpad",
+          "hook_event_name": "SessionEnd",
+          "reason": "other"
+        },
+        "initialTeamNames": [],
+        "openClawRouting": {}
+      },
+      "budgetMs": 9000
+    },
+    "callback": {
+      "class": "best-effort",
+      "phase": "deferred-best-effort",
+      "status": "pending",
+      "attempts": 0,
+      "idempotencyKey": "8f9c12b0848410ce4dd07046d219e767022e5f19a90225b8f647737bf44a840b",
+      "payload": {
+        "transcriptPath": "C:\\Users\\User\\.claude\\projects\\d--Zihan-Lan-Share\\8dcee9dc-6ea4-4e9b-b1a5-b3ea2972cf91.jsonl",
+        "cwd": "d:\\Zihan\\Lan Share",
+        "reason": "other",
+        "input": {
+          "session_id": "8dcee9dc-6ea4-4e9b-b1a5-b3ea2972cf91",
+          "transcript_path": "C:\\Users\\User\\.claude\\projects\\d--Zihan-Lan-Share\\8dcee9dc-6ea4-4e9b-b1a5-b3ea2972cf91.jsonl",
+          "cwd": "d:\\Zihan\\Lan Share",
+          "scratchpad_dir": "C:\\Users\\User\\AppData\\Local\\Temp\\claude\\s\\078004737111\\scratchpad",
+          "hook_event_name": "SessionEnd",
+          "reason": "other"
+        },
+        "initialTeamNames": [],
+        "openClawRouting": {}
+      },
+      "budgetMs": 2000
+    },
+    "notification": {
+      "class": "best-effort",
+      "phase": "deferred-best-effort",
+      "status": "pending",
+      "attempts": 0,
+      "idempotencyKey": "70cd420eb85390d23dc5a6385a1bd12b72a95b51f24bb7a3ddfcc41d65af96a4",
+      "payload": {
+        "transcriptPath": "C:\\Users\\User\\.claude\\projects\\d--Zihan-Lan-Share\\8dcee9dc-6ea4-4e9b-b1a5-b3ea2972cf91.jsonl",
+        "cwd": "d:\\Zihan\\Lan Share",
+        "reason": "other",
+        "input": {
+          "session_id": "8dcee9dc-6ea4-4e9b-b1a5-b3ea2972cf91",
+          "transcript_path": "C:\\Users\\User\\.claude\\projects\\d--Zihan-Lan-Share\\8dcee9dc-6ea4-4e9b-b1a5-b3ea2972cf91.jsonl",
+          "cwd": "d:\\Zihan\\Lan Share",
+          "scratchpad_dir": "C:\\Users\\User\\AppData\\Local\\Temp\\claude\\s\\078004737111\\scratchpad",
+          "hook_event_name": "SessionEnd",
+          "reason": "other"
+        },
+        "initialTeamNames": [],
+        "openClawRouting": {}
+      },
+      "budgetMs": 2000
+    },
+    "openclaw": {
+      "class": "best-effort",
+      "phase": "deferred-best-effort",
+      "status": "pending",
+      "attempts": 0,
+      "idempotencyKey": "508c91e9df81fdcb3307ba174f09318ba864d668fe713a8976ad9a3129006bf5",
+      "payload": {
+        "transcriptPath": "C:\\Users\\User\\.claude\\projects\\d--Zihan-Lan-Share\\8dcee9dc-6ea4-4e9b-b1a5-b3ea2972cf91.jsonl",
+        "cwd": "d:\\Zihan\\Lan Share",
+        "reason": "other",
+        "input": {
+          "session_id": "8dcee9dc-6ea4-4e9b-b1a5-b3ea2972cf91",
+          "transcript_path": "C:\\Users\\User\\.claude\\projects\\d--Zihan-Lan-Share\\8dcee9dc-6ea4-4e9b-b1a5-b3ea2972cf91.jsonl",
+          "cwd": "d:\\Zihan\\Lan Share",
+          "scratchpad_dir": "C:\\Users\\User\\AppData\\Local\\Temp\\claude\\s\\078004737111\\scratchpad",
+          "hook_event_name": "SessionEnd",
+          "reason": "other"
+        },
+        "initialTeamNames": [],
+        "openClawRouting": {}
+      },
+      "budgetMs": 2000
+    },
+    "spawn-next": {
+      "class": "best-effort",
+      "phase": "deferred-best-effort",
+      "status": "pending",
+      "attempts": 0,
+      "idempotencyKey": "128d75525cb54129cf5a4f9f77cd5a65944db323f7a4821abc8d2dfc7934703c",
+      "payload": {
+        "transcriptPath": "C:\\Users\\User\\.claude\\projects\\d--Zihan-Lan-Share\\8dcee9dc-6ea4-4e9b-b1a5-b3ea2972cf91.jsonl",
+        "cwd": "d:\\Zihan\\Lan Share",
+        "reason": "other",
+        "input": {
+          "session_id": "8dcee9dc-6ea4-4e9b-b1a5-b3ea2972cf91",
+          "transcript_path": "C:\\Users\\User\\.claude\\projects\\d--Zihan-Lan-Share\\8dcee9dc-6ea4-4e9b-b1a5-b3ea2972cf91.jsonl",
+          "cwd": "d:\\Zihan\\Lan Share",
+          "scratchpad_dir": "C:\\Users\\User\\AppData\\Local\\Temp\\claude\\s\\078004737111\\scratchpad",
+          "hook_event_name": "SessionEnd",
+          "reason": "other"
+        },
+        "initialTeamNames": [],
+        "openClawRouting": {}
+      },
+      "budgetMs": 2000
+    }
+  },
+  "owner": null,
+  "phase": "recoverable-failure",
+  "recoverableFailure": {
+    "reason": "actions-settled",
+    "releasedAt": "2026-12-30T12:12:28.472Z",
+    "ownerNonce": "3180e381-3e3f-4aa4-b04e-3376a7cfa143"
+  }
+}
