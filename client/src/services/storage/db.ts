@@ -120,6 +120,11 @@ export class Storage implements RecordPersistence {
     await this.db.delete('handles', fileId);
   }
 
+  /** Remove chat history and every stored file copy, but keep identity, name and settings (kv). */
+  async clearData(): Promise<void> {
+    for (const s of ['records', 'replicas', 'segments', 'handles'] as const) await this.db.clear(s);
+  }
+
   async clearAll(): Promise<void> {
     for (const s of ['kv', 'records', 'replicas', 'segments', 'handles'] as const) await this.db.clear(s);
   }

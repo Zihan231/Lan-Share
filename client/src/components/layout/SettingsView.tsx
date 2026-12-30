@@ -216,6 +216,9 @@ export function SettingsView() {
       </Section>
 
       <Section title="Sharing & storage" icon={<Shield size={16} />}>
+        <Row tap label="Erase everything when I leave" hint="Chat history, downloaded copies and share links are deleted from this device when you leave the room or close the tab. Nothing is ever stored on the server.">
+          <Switch checked={settings.ephemeral} onChange={(v) => void engine.updateSettings({ ephemeral: v })} label="Erase everything when I leave" />
+        </Row>
         <Row tap label="Allow keeping files to share" hint="Opt-in per download via “Keep sharing this file”.">
           <Switch checked={settings.replicationEnabled} onChange={(v) => void engine.updateSettings({ replicationEnabled: v })} label="Allow keeping files to share" />
         </Row>

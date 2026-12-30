@@ -90,6 +90,14 @@ export class Engine {
       const saved = (await this.storage.get<Partial<Settings>>('settings')) ?? {};
       const settings = { ...DEFAULT_SETTINGS, ...saved };
       this.trusted = new Set((await this.storage.get<string[]>('trusted')) ?? []);
+      // Ephemeral mode: a brand-new tab session (sessionStorage is empty; it survives refresh, not closing) starts clean.
+      let freshSession = true;
+      try {
+        freshSession = !sessionStorage.getItem('lanshare.session');
+      } catch {
+        /* storage blocked: treat as fresh */
+      }
+      if (settings.ephemeral && freshSession) await this.storage.clearData();
       this.registry = new FileRegistry(this.storage);
       for (const r of await this.registry.loadReplicas()) if (r.temp) await this.storage.removeReplica(r.fileId);
       this.registry.onChange(() => this.scheduleAvail());
@@ -184,7 +192,7 @@ export class Engine {
     });
   }
 
-  /** Leave the room (keeps local history). */
+  /** Leave the room. In ephemeral mode (default) this also erases history and cached files from this device. */
   leave() {
     try {
       sessionStorage.removeItem('lanshare.session');
@@ -192,7 +200,8 @@ export class Engine {
       /* ignore */
     }
     this.teardown();
-    set({ phase: 'join', room: null, peers: {}, joinStatus: 'idle', joinError: null });
+    set({ phase: 'join', room: null, peers: {}, joinStatus: 'idle', joinError: null, ...(get().settings.ephemeral ? { storage: { usage: 0, quota: 0, persisted: false, replicas: [] } } : {}) });
+    if (get().settings.ephemeral) void this.storage?.clearData();
   }
 
   private teardown() {

@@ -12,6 +12,8 @@ export interface Settings {
   maxFileSizeMB: number;
   /** Allow keeping verified copies of downloaded files so this device can serve them to others. */
   replicationEnabled: boolean;
+  /** Wipe chat history, cached files and share handles when you leave the room or open the app in a new tab. */
+  ephemeral: boolean;
   /** Max total size (MB) of replicated copies stored in the browser. */
   storageLimitMB: number;
   showThumbnails: boolean;
@@ -26,6 +28,7 @@ export const DEFAULT_SETTINGS: Settings = {
   maxDownloads: 3,
   maxFileSizeMB: 10_240,
   replicationEnabled: true,
+  ephemeral: true,
   storageLimitMB: 4096,
   showThumbnails: true,
   windowMB: 16,
