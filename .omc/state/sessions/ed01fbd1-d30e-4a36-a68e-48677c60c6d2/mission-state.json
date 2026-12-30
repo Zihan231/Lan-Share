@@ -1,0 +1,89 @@
+{
+  "updatedAt": "2026-12-30T12:18:49.012Z",
+  "missions": [
+    {
+      "id": "session:ed01fbd1-d30e-4a36-a68e-48677c60c6d2:team",
+      "source": "session",
+      "name": "team",
+      "objective": "Session mission",
+      "createdAt": "2026-12-30T12:18:30.710Z",
+      "updatedAt": "2026-12-30T12:18:49.012Z",
+      "status": "running",
+      "workerCount": 3,
+      "taskCounts": {
+        "total": 3,
+        "pending": 0,
+        "blocked": 0,
+        "inProgress": 2,
+        "completed": 1,
+        "failed": 0
+      },
+      "agents": [
+        {
+          "name": "designer:a54fab5",
+          "role": "designer",
+          "ownership": "a54fab5601e29b805",
+          "status": "done",
+          "currentStep": null,
+          "latestUpdate": "completed",
+          "completedSummary": null,
+          "updatedAt": "2026-12-30T12:18:49.012Z"
+        },
+        {
+          "name": "designer:a97d7e6",
+          "role": "designer",
+          "ownership": "a97d7e6c2dc2d7612",
+          "status": "running",
+          "currentStep": null,
+          "latestUpdate": null,
+          "completedSummary": null,
+          "updatedAt": "2026-12-30T12:18:30.788Z"
+        },
+        {
+          "name": "designer:a8f10f6",
+          "role": "designer",
+          "ownership": "a8f10f60fad62063c",
+          "status": "running",
+          "currentStep": null,
+          "latestUpdate": null,
+          "completedSummary": null,
+          "updatedAt": "2026-12-30T12:18:30.923Z"
+        }
+      ],
+      "timeline": [
+        {
+          "id": "session-start:a54fab5601e29b805:2026-12-30T12:18:30.710Z",
+          "at": "2026-12-30T12:18:30.710Z",
+          "kind": "update",
+          "agent": "designer:a54fab5",
+          "detail": "started designer:a54fab5",
+          "sourceKey": "session-start:a54fab5601e29b805"
+        },
+        {
+          "id": "session-start:a97d7e6c2dc2d7612:2026-12-30T12:18:30.788Z",
+          "at": "2026-12-30T12:18:30.788Z",
+          "kind": "update",
+          "agent": "designer:a97d7e6",
+          "detail": "started designer:a97d7e6",
+          "sourceKey": "session-start:a97d7e6c2dc2d7612"
+        },
+        {
+          "id": "session-start:a8f10f60fad62063c:2026-12-30T12:18:30.923Z",
+          "at": "2026-12-30T12:18:30.923Z",
+          "kind": "update",
+          "agent": "designer:a8f10f6",
+          "detail": "started designer:a8f10f6",
+          "sourceKey": "session-start:a8f10f60fad62063c"
+        },
+        {
+          "id": "session-stop:a81b31a0092a73088:2026-12-30T12:18:49.012Z",
+          "at": "2026-12-30T12:18:49.012Z",
+          "kind": "completion",
+          "agent": "designer:a54fab5",
+          "detail": "completed",
+          "sourceKey": "session-stop:a81b31a0092a73088"
+        }
+      ]
+    }
+  ]
+}

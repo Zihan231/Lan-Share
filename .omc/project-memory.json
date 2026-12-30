@@ -194,6 +194,133 @@
       ]
     }
   },
-  "hotPaths": [],
+  "hotPaths": [
+    {
+      "path": "",
+      "accessCount": 1,
+      "lastAccessed": 1798632825214,
+      "type": "directory"
+    },
+    {
+      "path": "client/src/pages/JoinPage.tsx",
+      "accessCount": 1,
+      "lastAccessed": 1798633117290,
+      "type": "file"
+    },
+    {
+      "path": "client/src/components/layout/Overlays.tsx",
+      "accessCount": 1,
+      "lastAccessed": 1798633118032,
+      "type": "file"
+    },
+    {
+      "path": "client/src/components/files/FilesLibrary.tsx",
+      "accessCount": 1,
+      "lastAccessed": 1798633119182,
+      "type": "file"
+    },
+    {
+      "path": "client/src/index.css",
+      "accessCount": 1,
+      "lastAccessed": 1798633119315,
+      "type": "file"
+    },
+    {
+      "path": "client/src/pages/RoomPage.tsx",
+      "accessCount": 4.999636643403363,
+      "lastAccessed": 1798633161685,
+      "type": "file"
+    },
+    {
+      "path": "client/src/components/files/FileCard.tsx",
+      "accessCount": 1,
+      "lastAccessed": 1798633120073,
+      "type": "file"
+    },
+    {
+      "path": "client/index.html",
+      "accessCount": 1,
+      "lastAccessed": 1798633120666,
+      "type": "file"
+    },
+    {
+      "path": "client/src/components/chat/Composer.tsx",
+      "accessCount": 1,
+      "lastAccessed": 1798633120824,
+      "type": "file"
+    },
+    {
+      "path": "client/src/components/files/TransfersView.tsx",
+      "accessCount": 1,
+      "lastAccessed": 1798633120964,
+      "type": "file"
+    },
+    {
+      "path": "client/src/components/chat/EmojiPicker.tsx",
+      "accessCount": 1,
+      "lastAccessed": 1798633121666,
+      "type": "file"
+    },
+    {
+      "path": "client/src/services/app/Engine.ts",
+      "accessCount": 1.999935476818131,
+      "lastAccessed": 1798633129913,
+      "type": "directory"
+    },
+    {
+      "path": "client/src/components/layout/SettingsView.tsx",
+      "accessCount": 1,
+      "lastAccessed": 1798633122480,
+      "type": "file"
+    },
+    {
+      "path": "client/src/components/chat/MessageBubble.tsx",
+      "accessCount": 1,
+      "lastAccessed": 1798633122512,
+      "type": "file"
+    },
+    {
+      "path": "client/src/components/chat/MessageList.tsx",
+      "accessCount": 1,
+      "lastAccessed": 1798633123048,
+      "type": "file"
+    },
+    {
+      "path": "client/src/components/layout/Sidebar.tsx",
+      "accessCount": 1,
+      "lastAccessed": 1798633123189,
+      "type": "file"
+    },
+    {
+      "path": "client/src/components/layout/ChatHeader.tsx",
+      "accessCount": 1,
+      "lastAccessed": 1798633124003,
+      "type": "file"
+    },
+    {
+      "path": "client/src/components/peers/PeerList.tsx",
+      "accessCount": 1,
+      "lastAccessed": 1798633124135,
+      "type": "file"
+    },
+    {
+      "path": "client/src/App.tsx",
+      "accessCount": 1,
+      "lastAccessed": 1798633128359,
+      "type": "file"
+    },
+    {
+      "path": "client/src/components/common/ui.tsx",
+      "accessCount": 2.9999620057516223,
+      "lastAccessed": 1798633132753,
+      "type": "file"
+    },
+    {
+      "path": "client",
+      "accessCount": 1,
+      "lastAccessed": 1798633131615,
+      "type": "directory"
+    }
+  ],
   "userDirectives": []
 }

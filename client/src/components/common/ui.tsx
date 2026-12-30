@@ -36,7 +36,7 @@ export function Button({ variant = 'soft', size = 'md', className, ...p }: BtnPr
       {...p}
       className={cx(
         'inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50',
-        size === 'sm' ? 'min-h-8 px-2.5 text-xs' : 'min-h-10 px-3.5 text-sm',
+        size === 'sm' ? 'min-h-8 px-2.5 text-xs pointer-coarse:min-h-11' : 'min-h-10 px-3.5 text-sm pointer-coarse:min-h-11',
         variant === 'primary' && 'bg-brand text-on-brand hover:bg-brand-hover',
         variant === 'soft' && 'bg-surface-2 text-ink hover:bg-brand-soft',
         variant === 'ghost' && 'text-muted hover:bg-surface-2 hover:text-ink',
@@ -53,7 +53,7 @@ export function IconButton({ label, className, children, ...p }: ButtonHTMLAttri
       {...p}
       aria-label={label}
       title={label}
-      className={cx('inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-muted transition-colors hover:bg-surface-2 hover:text-ink disabled:opacity-40', className)}
+      className={cx('inline-flex h-10 w-10 pointer-coarse:h-11 pointer-coarse:w-11 shrink-0 items-center justify-center rounded-full text-muted transition-colors hover:bg-surface-2 hover:text-ink disabled:opacity-40', className)}
     >
       {children}
     </button>
@@ -69,7 +69,7 @@ export function Switch({ checked, onChange, label, disabled }: { checked: boolea
       aria-label={label}
       disabled={disabled}
       onClick={() => onChange(!checked)}
-      className={cx('relative h-6 w-11 shrink-0 rounded-full transition-colors disabled:opacity-50', checked ? 'bg-brand' : 'bg-line')}
+      className={cx('relative h-6 w-11 shrink-0 rounded-full before:absolute before:-inset-2.5 before:content-[\'\']  transition-colors disabled:opacity-50', checked ? 'bg-brand' : 'bg-line')}
     >
       <span className={cx('absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition-all', checked ? 'left-[22px]' : 'left-0.5')} />
     </button>
@@ -96,7 +96,7 @@ export function Modal({ title, onClose, children, wide }: { title: string; onClo
         role="dialog"
         aria-modal="true"
         aria-label={title}
-        className={cx('pop max-h-[92dvh] w-full overflow-y-auto rounded-t-2xl bg-surface p-5 shadow-2xl outline-none sm:rounded-2xl', wide ? 'sm:max-w-xl' : 'sm:max-w-md')}
+        className={cx('pop max-h-[92dvh] w-full overflow-y-auto overscroll-contain rounded-t-2xl bg-surface p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-2xl outline-none sm:rounded-2xl', wide ? 'sm:max-w-xl' : 'sm:max-w-md')}
       >
         <div className="mb-3 flex items-center justify-between gap-3">
           <h2 className="text-base font-semibold">{title}</h2>

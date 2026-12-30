@@ -4,22 +4,25 @@ import { useApp } from '../../stores/app';
 import { Avatar, Button, Modal, cx } from '../common/ui';
 
 export function Toasts() {
-  const toasts = useApp((s) => s.toasts);
+  const toasts = useApp((s) => s.toasts).slice(-2);
   return (
-    <div className="pointer-events-none fixed inset-x-0 bottom-20 z-[60] flex flex-col items-center gap-2 px-3 sm:bottom-6" aria-live="polite">
+    <div
+      className="pointer-events-none fixed inset-x-0 top-[calc(env(safe-area-inset-top)+3.75rem)] z-[60] flex flex-col items-center gap-2 pl-[max(0.75rem,env(safe-area-inset-left))] pr-[max(0.75rem,env(safe-area-inset-right))] sm:items-end"
+      aria-live="polite"
+    >
       {toasts.map((t) => (
         <div
           key={t.id}
           role={t.kind === 'error' ? 'alert' : 'status'}
           className={cx(
-            'pop pointer-events-auto flex max-w-md items-start gap-2 rounded-xl px-4 py-3 text-sm shadow-xl ring-1',
+            'pop pointer-events-auto flex w-full max-w-md items-start gap-2 rounded-xl py-2 pl-3 pr-1 text-sm shadow-xl ring-1 sm:w-auto',
             t.kind === 'error' ? 'bg-danger-soft text-danger ring-danger/30' : t.kind === 'success' ? 'bg-ok-soft text-ok ring-ok/30' : 'bg-surface text-ink ring-line',
           )}
         >
           {t.kind === 'error' ? <TriangleAlert size={16} className="mt-0.5 shrink-0" /> : t.kind === 'success' ? <CheckCircle2 size={16} className="mt-0.5 shrink-0" /> : <Info size={16} className="mt-0.5 shrink-0" />}
-          <span className="flex-1">{t.text}</span>
-          <button type="button" aria-label="Dismiss" onClick={() => engine.dismissToast(t.id)} className="opacity-60 hover:opacity-100">
-            <X size={14} />
+          <span className="min-w-0 flex-1 break-words py-1">{t.text}</span>
+          <button type="button" aria-label="Dismiss" onClick={() => engine.dismissToast(t.id)} className="-my-1 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full opacity-70 hover:opacity-100">
+            <X size={16} />
           </button>
         </div>
       ))}
@@ -33,18 +36,23 @@ export function ConnectionBanner() {
   const lan = useApp((s) => s.lanUrls[0]);
   if (signaling === 'disconnected' || signaling === 'connecting') {
     return (
-      <div role="status" className="flex items-center gap-2 bg-warn-soft px-4 py-2 text-xs text-warn" data-testid="signaling-banner">
+      <div role="status" className="flex items-center gap-2 bg-warn-soft py-2 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] text-xs text-warn" data-testid="signaling-banner">
         <WifiOff size={14} className="shrink-0" />
         <span>
-          Signaling server unreachable — retrying. Devices that are already connected can keep chatting and transferring files; new people cannot join until it is back.
+          <span className="sm:hidden">Server unreachable, retrying. Connected devices keep working.</span>
+          <span className="hidden sm:inline">Signaling server unreachable — retrying. Devices that are already connected can keep chatting and transferring files; new people cannot join until it is back.</span>
         </span>
       </div>
     );
   }
   if (peerCount === 0) {
     return (
-      <div className="bg-brand-soft px-4 py-2 text-xs text-brand">
-        Waiting for others to join. On another device on this Wi-Fi, open <b className="font-mono">{lan ?? location.origin}</b>.
+      <div className="break-words bg-brand-soft py-2 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] text-xs text-brand">
+        <span className="hidden sm:inline">Waiting for others to join. On another device on this Wi-Fi, open </span>
+        <span className="sm:hidden">Waiting for others. Open </span>
+        <b className="break-all font-mono">{lan ?? location.origin}</b>
+        <span className="sm:hidden"> on another device.</span>
+        <span className="hidden sm:inline">.</span>
       </div>
     );
   }

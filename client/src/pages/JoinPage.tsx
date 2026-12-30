@@ -6,6 +6,8 @@ import { Logo } from '../components/layout/Sidebar';
 import { engine } from '../services/app/Engine';
 import { useApp } from '../stores/app';
 
+const isTouch = typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches;
+
 export function JoinPage() {
   const savedName = useApp((s) => s.name);
   const error = useApp((s) => s.joinError);
@@ -35,8 +37,8 @@ export function JoinPage() {
   };
 
   return (
-    <div className="chat-bg flex min-h-dvh items-center justify-center p-4">
-      <form onSubmit={submit} className="pop w-full max-w-md rounded-2xl border border-line bg-surface p-6 shadow-2xl sm:p-8" aria-labelledby="join-title">
+    <div className="chat-bg flex h-dvh overflow-y-auto overscroll-contain pb-[max(1rem,env(safe-area-inset-bottom))] pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] pt-[max(1rem,env(safe-area-inset-top))]">
+      <form onSubmit={submit} className="pop mx-auto my-auto w-full max-w-md rounded-2xl border border-line bg-surface p-5 shadow-2xl sm:p-8" aria-labelledby="join-title">
         <div className="mb-6 flex items-center gap-3">
           <Logo size={48} />
           <div className="min-w-0 flex-1">
@@ -59,7 +61,11 @@ export function JoinPage() {
         </label>
         <input
           id="name"
-          autoFocus
+          autoFocus={!isTouch}
+          autoCapitalize="words"
+          autoCorrect="off"
+          spellCheck={false}
+          enterKeyHint="go"
           required
           maxLength={32}
           autoComplete="nickname"
@@ -70,7 +76,7 @@ export function JoinPage() {
           data-testid="join-name"
         />
 
-        <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} className="mt-4 flex items-center gap-1 text-sm font-medium text-brand">
+        <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} className="-ml-1 mt-2 flex min-h-11 items-center gap-1 rounded-lg px-1 text-sm font-medium text-brand">
           <ChevronDown size={16} className={open ? 'rotate-180 transition-transform' : 'transition-transform'} /> Room options
         </button>
         {open && (
@@ -79,13 +85,13 @@ export function JoinPage() {
               <label htmlFor="room" className="mb-1 block text-xs font-medium text-muted">
                 Room ID
               </label>
-              <input id="room" value={room} onChange={(e) => setRoom(e.target.value)} pattern="[a-zA-Z0-9_\-]{1,48}" className="h-10 w-full rounded-lg border border-line bg-surface px-3 text-sm" data-testid="join-room" />
+              <input id="room" autoCapitalize="none" autoCorrect="off" spellCheck={false} enterKeyHint="next" value={room} onChange={(e) => setRoom(e.target.value)} pattern="[a-zA-Z0-9_\-]{1,48}" className="h-11 w-full rounded-lg border border-line bg-surface px-3 text-sm" data-testid="join-room" />
             </div>
             <div>
               <label htmlFor="pw" className="mb-1 flex items-center gap-1 text-xs font-medium text-muted">
                 <Lock size={12} /> {isHost ? 'Room password (optional)' : 'Room password (if locked by host)'}
               </label>
-              <input id="pw" type="password" autoComplete="off" value={password} onChange={(e) => setPassword(e.target.value)} className="h-10 w-full rounded-lg border border-line bg-surface px-3 text-sm" data-testid="join-password" />
+              <input id="pw" type="password" autoComplete="off" autoCapitalize="none" autoCorrect="off" enterKeyHint="go" value={password} onChange={(e) => setPassword(e.target.value)} className="h-11 w-full rounded-lg border border-line bg-surface px-3 text-sm" data-testid="join-password" />
               <p className="mt-1 text-[11px] text-muted">
                 {isHost
                   ? 'As the host, you can set a password here or change/remove it anytime inside Settings.'
@@ -93,7 +99,7 @@ export function JoinPage() {
               </p>
             </div>
             {isHost && (
-              <label className="flex items-center justify-between gap-3 text-sm">
+              <label className="flex min-h-11 items-center justify-between gap-3 text-sm">
                 <span>
                   Require approval for new people
                   <span className="block text-[11px] text-muted">Host control — you can also toggle this anytime after joining.</span>
@@ -115,7 +121,7 @@ export function JoinPage() {
           </p>
         )}
 
-        <Button type="submit" variant="primary" className="mt-5 w-full" disabled={joining || !name.trim()} data-testid="join-submit">
+        <Button type="submit" variant="primary" className="mt-5 min-h-12 w-full text-base" disabled={joining || !name.trim()} data-testid="join-submit">
           {joining ? (
             <>
               <Loader2 size={18} className="animate-spin" /> Joining…
@@ -129,7 +135,7 @@ export function JoinPage() {
           <p className="flex items-start gap-2">
             <ShieldCheck size={14} className="mt-0.5 shrink-0 text-brand" />
             <span>
-              Messages and files go directly between devices, encrypted by WebRTC. The server only helps devices find each other and stores nothing. Your safety code: <span className="font-mono text-ink">{fp}</span>
+              Messages and files go directly between devices, encrypted by WebRTC. The server only helps devices find each other and stores nothing. Your safety code: <span className="break-all font-mono text-ink">{fp}</span>
             </span>
           </p>
           {!secure && (

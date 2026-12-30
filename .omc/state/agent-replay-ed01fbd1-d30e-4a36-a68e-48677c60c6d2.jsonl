@@ -1,0 +1,4 @@
+{"t":0,"agent":"a54fab5","agent_type":"designer","event":"agent_start","parent_mode":"team"}
+{"t":0,"agent":"a97d7e6","agent_type":"designer","event":"agent_start","parent_mode":"team"}
+{"t":0,"agent":"a8f10f6","agent_type":"designer","event":"agent_start","parent_mode":"team"}
+{"t":0,"agent":"a81b31a","agent_type":"untracked-native-fork","event":"agent_stop","success":true,"synthetic":true,"telemetry_status":"unmatched_stop","reason":"SubagentStop arrived without a matching SubagentStart; native Agent/Task start telemetry was not observed."}

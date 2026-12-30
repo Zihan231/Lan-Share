@@ -1,0 +1,18 @@
+{
+  "active": true,
+  "current_phase": "team-exec",
+  "team_name": "mobile-ui-overhaul",
+  "agent_count": "3",
+  "agent_types": "designer",
+  "task": "Mobile UI overhaul for LANShare client",
+  "fix_loop_count": "0",
+  "max_fix_loops": "2",
+  "linked_ralph": "false",
+  "stage_history": "team-plan,team-exec",
+  "_meta": {
+    "mode": "team",
+    "sessionId": null,
+    "updatedAt": "2026-12-30T12:18:12.690Z",
+    "updatedBy": "state_write_tool"
+  }
+}
