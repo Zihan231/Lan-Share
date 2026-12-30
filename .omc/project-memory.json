@@ -221,14 +221,14 @@
     },
     {
       "path": "client/src/index.css",
-      "accessCount": 1,
-      "lastAccessed": 1798633119315,
+      "accessCount": 1.9964808393928895,
+      "lastAccessed": 1798633558748,
       "type": "file"
     },
     {
       "path": "client/src/pages/RoomPage.tsx",
-      "accessCount": 4.999636643403363,
-      "lastAccessed": 1798633161685,
+      "accessCount": 7.983713169527318,
+      "lastAccessed": 1798633557721,
       "type": "file"
     },
     {
@@ -319,6 +319,12 @@
       "path": "client",
       "accessCount": 1,
       "lastAccessed": 1798633131615,
+      "type": "directory"
+    },
+    {
+      "path": "client/src",
+      "accessCount": 1,
+      "lastAccessed": 1798633548173,
       "type": "directory"
     }
   ],

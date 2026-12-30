@@ -23,6 +23,8 @@ function useVisualViewportHeight() {
     const root = document.documentElement;
     const update = () => {
       root.style.setProperty('--app-h', `${Math.round(vv.height)}px`);
+      // Keyboard open: the home-indicator inset is covered by the keyboard, so drop that padding.
+      root.toggleAttribute('data-kb', window.innerHeight - vv.height > 120);
       // iOS scrolls the layout viewport when the keyboard opens; keep our fixed-height shell pinned.
       if (vv.offsetTop > 0 || window.scrollY > 0) window.scrollTo(0, 0);
     };
@@ -33,6 +35,7 @@ function useVisualViewportHeight() {
       vv.removeEventListener('resize', update);
       vv.removeEventListener('scroll', update);
       root.style.removeProperty('--app-h');
+      root.removeAttribute('data-kb');
     };
   }, []);
 }
