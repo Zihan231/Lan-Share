@@ -35,6 +35,9 @@ export function whatsappInviteUrl(url: string): string {
   return `https://wa.me/?text=${encodeURIComponent(inviteText(url))}`;
 }
 
+/** WhatsApp with arbitrary text pre-filled (used to forward a chat message). */
+export const whatsappTextUrl = (text: string) => `https://wa.me/?text=${encodeURIComponent(text)}`;
+
 /** Native share sheet (any app). Only available in secure contexts, so callers should check canNativeShare. */
 export const canNativeShare = () => typeof navigator !== 'undefined' && typeof navigator.share === 'function';
 

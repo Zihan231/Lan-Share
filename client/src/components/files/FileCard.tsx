@@ -123,6 +123,11 @@ export function FileCard({ meta, onDetails }: { meta: FileMeta; onDetails?: () =
             {info.isLocal ? 'Save a copy' : failed ? 'Retry download' : 'Download'}
           </Button>
         )}
+        {info.isLocal && !active && (
+          <Button size="sm" variant="ghost" className="pointer-coarse:min-h-11" onClick={() => void engine.shareFile(meta.fileId)} data-testid="share-file-btn">
+            <Share2 size={14} /> Share
+          </Button>
+        )}
         {replication && !info.isLocal && !active && info.canDownload && (
           <label className="flex min-h-6 cursor-pointer items-center gap-2 text-xs text-muted pointer-coarse:min-h-11">
             <input type="checkbox" checked={keep} onChange={(e) => setKeep(e.target.checked)} className={cx('h-5 w-5 shrink-0 accent-[var(--brand)]')} data-testid="keep-sharing" />

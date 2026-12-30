@@ -1,5 +1,5 @@
 import { memo, useEffect, useRef, useState } from 'react';
-import { Check, CheckCheck, Copy, EyeOff, MoreVertical, Trash2 } from 'lucide-react';
+import { Check, CheckCheck, Copy, EyeOff, MessageCircle, MoreVertical, Share2, Trash2 } from 'lucide-react';
 import type { RoomRecord } from '@lanshare/shared';
 import { engine } from '../../services/app/Engine';
 import { useApp } from '../../stores/app';
@@ -7,7 +7,7 @@ import { formatTime, nameColorFor } from '../../utils/format';
 import { FileCard } from '../files/FileCard';
 import { FileDetails, useFileEntries } from '../files/FilesLibrary';
 import { cx } from '../common/ui';
-import { copyText } from '../../utils/share';
+import { copyText, whatsappTextUrl } from '../../utils/share';
 
 interface MenuPos {
   top?: number;
@@ -113,6 +113,32 @@ export const MessageBubble = memo(function MessageBubble({ rec, own, showName }:
                   Copy text
                 </MenuItem>
               )}
+              {rec.text && (
+                <a
+                  href={whatsappTextUrl(rec.text)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  role="menuitem"
+                  data-testid="share-msg-whatsapp"
+                  onClick={() => setMenuPos(null)}
+                  className="flex min-h-11 w-full touch-manipulation items-center gap-2.5 rounded-lg px-3 text-left select-none hover:bg-surface-2"
+                >
+                  <MessageCircle size={15} className="text-[#25D366]" />
+                  Share text on WhatsApp
+                </a>
+              )}
+              {rec.files?.map((f) => (
+                <MenuItem
+                  key={f.fileId}
+                  icon={<Share2 size={15} />}
+                  onClick={() => {
+                    setMenuPos(null);
+                    void engine.shareFile(f.fileId);
+                  }}
+                >
+                  <span className="truncate">Share {rec.files!.length > 1 ? f.name : 'file'}…</span>
+                </MenuItem>
+              ))}
               <MenuItem
                 icon={<EyeOff size={15} />}
                 onClick={() => {

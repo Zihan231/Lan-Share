@@ -233,8 +233,8 @@
     },
     {
       "path": "client/src/components/files/FileCard.tsx",
-      "accessCount": 1,
-      "lastAccessed": 1798633120073,
+      "accessCount": 2.982690059111179,
+      "lastAccessed": 1798635270965,
       "type": "file"
     },
     {
@@ -263,8 +263,8 @@
     },
     {
       "path": "client/src/services/app/Engine.ts",
-      "accessCount": 5.9989196937380544,
-      "lastAccessed": 1798633188779,
+      "accessCount": 7.899534281748224,
+      "lastAccessed": 1798635268468,
       "type": "directory"
     },
     {
@@ -275,8 +275,8 @@
     },
     {
       "path": "client/src/components/chat/MessageBubble.tsx",
-      "accessCount": 5.999211088856185,
-      "lastAccessed": 1798633213312,
+      "accessCount": 9.9008258798719,
+      "lastAccessed": 1798635270015,
       "type": "file"
     },
     {
@@ -311,8 +311,8 @@
     },
     {
       "path": "client/src/components/common/ui.tsx",
-      "accessCount": 2.9999620057516223,
-      "lastAccessed": 1798633132753,
+      "accessCount": 3.9489102967724405,
+      "lastAccessed": 1798635272215,
       "type": "file"
     },
     {
@@ -323,9 +323,21 @@
     },
     {
       "path": "client/src",
-      "accessCount": 1,
-      "lastAccessed": 1798633548173,
+      "accessCount": 1.9864394927698186,
+      "lastAccessed": 1798635250040,
       "type": "directory"
+    },
+    {
+      "path": "client/src/services/transfers/FileRegistry.ts",
+      "accessCount": 1,
+      "lastAccessed": 1798635253505,
+      "type": "directory"
+    },
+    {
+      "path": "client/src/utils/share.ts",
+      "accessCount": 1,
+      "lastAccessed": 1798635270497,
+      "type": "file"
     }
   ],
   "userDirectives": []

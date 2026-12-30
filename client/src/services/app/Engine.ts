@@ -689,6 +689,24 @@ export class Engine {
     this.transfers?.cancel(id);
   }
 
+  /** Hand a file this device already holds to the system share sheet (pick WhatsApp there). Needs HTTPS. */
+  async shareFile(fileId: string): Promise<void> {
+    const meta = this.records?.fileMeta(fileId);
+    if (!meta) return;
+    if (typeof navigator.share !== 'function' || !window.isSecureContext) {
+      return this.toast('error', 'Sharing files to other apps needs the HTTPS address (https://…) of this server. Open that address and try again.');
+    }
+    const blob = await this.registry.getSource(fileId);
+    if (!blob) return this.toast('error', 'Download this file first, then you can share it.');
+    const file = new File([blob], meta.name, { type: meta.mime || blob.type || 'application/octet-stream' });
+    if (!navigator.canShare?.({ files: [file] })) return this.toast('error', 'This browser cannot share this file type to other apps.');
+    try {
+      await navigator.share({ files: [file] });
+    } catch (e) {
+      if (!(e instanceof DOMException && e.name === 'AbortError')) this.toast('error', 'Could not open the share sheet.');
+    }
+  }
+
   async download(fileId: string, keep: boolean): Promise<void> {
     const records = this.records;
     const meta = records?.fileMeta(fileId);
