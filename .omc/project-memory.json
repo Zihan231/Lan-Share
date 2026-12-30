@@ -197,8 +197,8 @@
   "hotPaths": [
     {
       "path": "",
-      "accessCount": 1,
-      "lastAccessed": 1798632825214,
+      "accessCount": 1.9737635025410278,
+      "lastAccessed": 1798636139230,
       "type": "directory"
     },
     {
@@ -263,8 +263,8 @@
     },
     {
       "path": "client/src/services/app/Engine.ts",
-      "accessCount": 7.899534281748224,
-      "lastAccessed": 1798635268468,
+      "accessCount": 8.844372540857215,
+      "lastAccessed": 1798636141933,
       "type": "directory"
     },
     {
@@ -338,6 +338,18 @@
       "accessCount": 1,
       "lastAccessed": 1798635270497,
       "type": "file"
+    },
+    {
+      "path": "client/src/stores/app.ts",
+      "accessCount": 1,
+      "lastAccessed": 1798636142562,
+      "type": "file"
+    },
+    {
+      "path": "server/src/signaling/attach.ts",
+      "accessCount": 1,
+      "lastAccessed": 1798636148593,
+      "type": "directory"
     }
   ],
   "userDirectives": []
