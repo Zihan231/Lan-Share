@@ -26,6 +26,8 @@ export const DEFAULT_HTTP_PORTS = [7420, 7421, 7422];
 export const DEFAULT_HTTPS_PORTS = [7443, 7444, 7445];
 
 export interface ServerConfig {
+  /** Hosted behind an HTTPS reverse proxy on the internet (Render, Fly, a VPS...). Disables host-machine detection and LAN URLs. */
+  publicMode: boolean;
   host: string;
   httpPort: number;
   httpPorts?: number[];
@@ -48,21 +50,25 @@ export interface ServerConfig {
 }
 
 export function loadConfig(env: NodeJS.ProcessEnv = process.env): ServerConfig {
-  const httpPorts = portList(env.PORT, DEFAULT_HTTP_PORTS);
+  const publicMode = flag(env.PUBLIC, false);
+  // A cloud host hands out exactly one port; do not fall back to neighbouring ports there.
+  const httpPorts = publicMode && env.PORT ? [int(env.PORT, 7420)] : portList(env.PORT, DEFAULT_HTTP_PORTS);
   const httpsPorts = portList(env.HTTPS_PORT, DEFAULT_HTTPS_PORTS);
   return {
+    publicMode,
     host: env.HOST || '0.0.0.0',
     httpPort: httpPorts[0],
     httpPorts,
     httpsPort: httpsPorts[0],
     httpsPorts,
-    https: flag(env.HTTPS, true),
+    https: flag(env.HTTPS, !publicMode), // the platform proxy terminates TLS in public mode
     tlsCertPath: env.TLS_CERT || undefined,
     tlsKeyPath: env.TLS_KEY || undefined,
     certDir: env.CERT_DIR || path.resolve(here, '../.certs'),
     clientDir: env.CLIENT_DIR || path.resolve(here, '../../client/dist'),
     roomPassword: env.ROOM_PASSWORD || undefined,
-    requireApproval: flag(env.REQUIRE_APPROVAL, false),
+    // On the open internet, anyone who guesses the room name could walk in: default to approval unless a password is set.
+    requireApproval: flag(env.REQUIRE_APPROVAL, publicMode && !env.ROOM_PASSWORD),
     approvalTimeoutMs: 120_000,
     maxPeersPerRoom: int(env.MAX_PEERS_PER_ROOM, 50),
     maxRooms: int(env.MAX_ROOMS, 100),

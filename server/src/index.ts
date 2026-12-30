@@ -30,7 +30,8 @@ startServer(cfg)
     console.log(`  This computer:   http://localhost:${srv.httpPort}`);
     if (srv.httpsPort) console.log(`                   https://localhost:${srv.httpsPort}`);
     const ips = lanAddresses();
-    if (ips.length === 0) console.log('  No LAN address found: connect this computer to the Wi-Fi / Ethernet network.');
+    if (cfg.publicMode) console.log('  Public mode: behind your host\'s HTTPS proxy. Share the site URL; devices on the same Wi-Fi connect directly.');
+    else if (ips.length === 0) console.log('  No LAN address found: connect this computer to the Wi-Fi / Ethernet network.');
     for (const u of srv.urls.http) console.log(`  Share on LAN:    ${u}`);
     for (const u of srv.urls.https) console.log(`  Secure (HTTPS):  ${u}   (${srv.tls === 'self-signed' ? 'self-signed: accept the browser warning once' : 'custom certificate'})`);
     if (cfg.roomPassword) console.log('  Rooms require the configured ROOM_PASSWORD.');

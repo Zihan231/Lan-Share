@@ -1,6 +1,10 @@
 {
   "version": 1,
   "entries": {
+    "459c54e5f35d6a58dcd90d2aecc21fa6d1f35d241bc5b134c506f87dc7b6d67b": {
+      "last_emitted_at_ms": 1798635946798,
+      "message": "Combine searches in parallel when investigating multiple patterns."
+    },
     "79a93d4a2f8f50b95f852280616242fee1855dc99a3c75211917f55e72e95fae": {
       "last_emitted_at_ms": 1798635783142,
       "message": "Use parallel execution for independent tasks. Use run_in_background for long operations (npm install, builds, tests)."
@@ -8,10 +12,6 @@
     "466399dafa2d20f60587180bad0a07358eb7f2bce724df0ff682f038ad33f5ad": {
       "last_emitted_at_ms": 1798635766361,
       "message": "Read multiple files in parallel when possible for faster analysis."
-    },
-    "459c54e5f35d6a58dcd90d2aecc21fa6d1f35d241bc5b134c506f87dc7b6d67b": {
-      "last_emitted_at_ms": 1798635527956,
-      "message": "Combine searches in parallel when investigating multiple patterns."
     },
     "808cb04420bcb368ab4716038ddd950b51198d0402b6cf8e965d66ca42ebccbe": {
       "last_emitted_at_ms": 1798634839849,
@@ -22,5 +22,5 @@
       "message": "Verify changes work after editing. Test functionality before marking complete."
     }
   },
-  "updated_at": "2026-12-30T13:03:03.142Z"
+  "updated_at": "2026-12-30T13:05:46.798Z"
 }

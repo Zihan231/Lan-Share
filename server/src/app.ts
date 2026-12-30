@@ -52,8 +52,9 @@ const listenWithFallback = async (srv: http.Server | https.Server, ports: number
  * There is deliberately no upload, storage or file-relay endpoint.
  */
 export async function startServer(cfg: ServerConfig): Promise<RunningServer> {
-  const ips = lanAddresses();
+  const ips = cfg.publicMode ? [] : lanAddresses();
   const app = express();
+  if (cfg.publicMode) app.set('trust proxy', 1);
   app.disable('x-powered-by');
   app.use(securityHeaders);
 
@@ -70,7 +71,7 @@ export async function startServer(cfg: ServerConfig): Promise<RunningServer> {
     res.setHeader('Cache-Control', 'no-store');
     res.json({
       ...info(),
-      isHost: isHostIp(req.socket.remoteAddress, ips),
+      isHost: !cfg.publicMode && isHostIp(req.socket.remoteAddress, ips),
     });
   });
   app.get('/healthz', (_req, res) => void res.type('text').send('ok'));

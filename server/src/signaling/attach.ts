@@ -55,7 +55,7 @@ export function attachSignaling(servers: Array<http.Server | https.Server>, cfg:
   for (const s of servers) io.attach(s);
 
   const rooms = new Map<string, Room>();
-  const hostIps = lanAddresses();
+  const hostIps = cfg.publicMode ? [] : lanAddresses();
   const joinLimiter = new RateLimiter(cfg.joinsPerMinute, 60_000);
   const signalLimiter = new RateLimiter(400, 10_000);
   const state = new WeakMap<S, SocketState>();
@@ -112,8 +112,10 @@ export function attachSignaling(servers: Array<http.Server | https.Server>, cfg:
   }
 
   io.on('connection', (socket: S) => {
-    const ip = socket.handshake.address;
-    const st: SocketState = { nonce: randomId(), ip, isHost: isHostIp(ip, hostIps) };
+    // Behind a proxy every socket comes from the proxy's address; the real client is the last X-Forwarded-For entry.
+    const fwd = String(socket.handshake.headers['x-forwarded-for'] ?? '').split(',').pop()?.trim();
+    const ip = cfg.publicMode && fwd ? fwd : socket.handshake.address;
+    const st: SocketState = { nonce: randomId(), ip, isHost: !cfg.publicMode && isHostIp(ip, hostIps) };
     state.set(socket, st);
     socket.emit('challenge', st.nonce);
 

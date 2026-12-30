@@ -1,0 +1,12 @@
+# One-click deploy on Render (https://render.com): New > Blueprint > pick this repo.
+services:
+  - type: web
+    name: lanshare
+    runtime: docker
+    plan: free
+    healthCheckPath: /healthz
+    envVars:
+      - key: PUBLIC
+        value: "1"
+      # Optional but recommended: set a room password in the Render dashboard (ROOM_PASSWORD).
+      # Without one, every new person must be approved by the first person in the room.
