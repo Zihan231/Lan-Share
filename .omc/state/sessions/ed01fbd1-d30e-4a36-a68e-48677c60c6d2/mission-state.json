@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T12:21:34.643Z",
+  "updatedAt": "2026-12-30T12:22:10.377Z",
   "missions": [
     {
       "id": "session:ed01fbd1-d30e-4a36-a68e-48677c60c6d2:team",
@@ -7,7 +7,7 @@
       "name": "team",
       "objective": "Session mission",
       "createdAt": "2026-12-30T12:18:30.710Z",
-      "updatedAt": "2026-12-30T12:21:34.643Z",
+      "updatedAt": "2026-12-30T12:22:10.377Z",
       "status": "done",
       "workerCount": 3,
       "taskCounts": {
@@ -27,7 +27,7 @@
           "currentStep": null,
           "latestUpdate": "completed",
           "completedSummary": null,
-          "updatedAt": "2026-12-30T12:21:34.643Z"
+          "updatedAt": "2026-12-30T12:22:10.377Z"
         },
         {
           "name": "designer:a97d7e6",
@@ -130,6 +130,14 @@
           "agent": "designer:a54fab5",
           "detail": "completed",
           "sourceKey": "session-stop:a223eb5fefdb4341a"
+        },
+        {
+          "id": "session-stop:a40f8602d32c6191f:2026-12-30T12:22:10.377Z",
+          "at": "2026-12-30T12:22:10.377Z",
+          "kind": "completion",
+          "agent": "designer:a54fab5",
+          "detail": "completed",
+          "sourceKey": "session-stop:a40f8602d32c6191f"
         }
       ]
     }

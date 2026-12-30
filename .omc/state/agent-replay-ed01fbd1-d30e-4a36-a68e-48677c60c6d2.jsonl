@@ -8,3 +8,4 @@
 {"t":0,"agent":"a48e326","agent_type":"designer","event":"agent_stop","success":true,"duration_ms":121700}
 {"t":0,"agent":"a97d7e6","agent_type":"designer","event":"agent_stop","success":true,"duration_ms":128070}
 {"t":0,"agent":"a223eb5","agent_type":"untracked-native-fork","event":"agent_stop","success":true,"synthetic":true,"telemetry_status":"unmatched_stop","reason":"SubagentStop arrived without a matching SubagentStart; native Agent/Task start telemetry was not observed."}
+{"t":0,"agent":"a40f860","agent_type":"untracked-native-fork","event":"agent_stop","success":true,"synthetic":true,"telemetry_status":"unmatched_stop","reason":"SubagentStop arrived without a matching SubagentStart; native Agent/Task start telemetry was not observed."}
