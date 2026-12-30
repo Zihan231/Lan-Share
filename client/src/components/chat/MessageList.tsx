@@ -68,6 +68,17 @@ export function MessageList() {
     scrollToBottom();
   }, [scrollToBottom]);
 
+  // When the container resizes (mobile keyboard, composer growth), stay pinned to the bottom if the user was there.
+  useEffect(() => {
+    const el = scroller.current;
+    if (!el || typeof ResizeObserver === 'undefined') return;
+    const ro = new ResizeObserver(() => {
+      if (stick.current) el.scrollTop = el.scrollHeight;
+    });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
   const onScroll = () => {
     const el = scroller.current;
     if (!el) return;
@@ -79,7 +90,7 @@ export function MessageList() {
 
   return (
     <div className="relative min-h-0 flex-1">
-      <div ref={scroller} onScroll={onScroll} className="scroll-thin chat-bg h-full overflow-y-auto px-3 py-4 sm:px-6" role="log" aria-live="polite" aria-label="Conversation" data-testid="message-list">
+      <div ref={scroller} onScroll={onScroll} className="scroll-thin chat-bg h-full overflow-x-hidden overflow-y-auto overscroll-contain px-3 py-4 sm:px-6" role="log" aria-live="polite" aria-label="Conversation" data-testid="message-list">
         <div className="mx-auto flex max-w-3xl flex-col gap-1.5">
           {joining && records.length === 0 && (
             <div className="space-y-3">
@@ -124,7 +135,7 @@ export function MessageList() {
             scrollToBottom(true);
             setUnseen(0);
           }}
-          className="absolute right-4 bottom-4 inline-flex h-10 items-center gap-1.5 rounded-full bg-surface px-3 text-sm font-medium shadow-lg ring-1 ring-line"
+          className="absolute right-3 bottom-3 inline-flex h-11 min-w-11 touch-manipulation items-center justify-center gap-1.5 rounded-full bg-surface px-3 select-none sm:right-4 sm:bottom-4 text-sm font-medium shadow-lg ring-1 ring-line"
           aria-label="Scroll to latest message"
         >
           <ArrowDown size={16} />

@@ -57,7 +57,7 @@ export function Sidebar() {
             onClick={() => set({ panel: panel === n.id ? null : n.id })}
             aria-current={panel === n.id}
             data-testid={`nav-${n.id}`}
-            className={cx('flex min-h-10 items-center gap-3 rounded-lg px-3 text-sm font-medium transition-colors', panel === n.id ? 'bg-brand-soft text-brand' : 'text-ink hover:bg-surface-2')}
+            className={cx('flex min-h-11 items-center gap-3 rounded-lg px-3 text-sm font-medium transition-colors', panel === n.id ? 'bg-brand-soft text-brand' : 'text-ink hover:bg-surface-2')}
           >
             <n.icon size={18} />
             <span className="flex-1 text-left">{n.label}</span>
@@ -69,19 +69,19 @@ export function Sidebar() {
       <div className="scroll-thin min-h-0 flex-1 overflow-y-auto px-2 pb-2">
         <PeerList />
       </div>
-      <div className="border-t border-line p-3">
+      <div className="border-t border-line p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
         <div className="mb-1 flex items-center gap-1.5 text-xs text-muted">
           <Wifi size={13} /> Invite devices on this network
         </div>
         <div className="flex items-center gap-2">
-          <code className="min-w-0 flex-1 truncate rounded-md bg-surface-2 px-2 py-1.5 text-xs" data-testid="lan-address" title={addr}>
+          <code className="min-w-0 flex-1 truncate rounded-md bg-surface-2 px-2 py-1.5 text-xs pointer-coarse:py-3" data-testid="lan-address" title={addr}>
             {addr}
           </code>
           <button
             type="button"
             aria-label="Copy address"
             title="Copy address"
-            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-surface-2 hover:bg-brand-soft"
+            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-surface-2 hover:bg-brand-soft pointer-coarse:h-11 pointer-coarse:w-11"
             onClick={async () => {
               try {
                 await navigator.clipboard.writeText(addr);
@@ -101,7 +101,7 @@ export function Sidebar() {
             aria-expanded={showQr}
             data-testid="qr-button"
             className={cx(
-              'inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md transition-colors',
+              'inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md transition-colors pointer-coarse:h-11 pointer-coarse:w-11',
               showQr ? 'bg-brand text-on-brand' : 'bg-surface-2 hover:bg-brand-soft',
             )}
             onClick={() => setShowQr((v) => !v)}

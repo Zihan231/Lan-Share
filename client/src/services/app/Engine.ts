@@ -226,7 +226,7 @@ export class Engine {
     return {
       onStatus: (s) => {
         set({ signaling: s });
-        if (s === 'disconnected') this.toast('error', 'Lost connection to the signaling server. Existing peer connections stay up; new people cannot join until it returns.');
+        // No toast: ConnectionBanner already shows the disconnected/connecting state.
       },
       onAwaitingApproval: () => set({ joinStatus: 'awaiting-approval' }),
       onJoinFailed: (e) => {
@@ -240,7 +240,6 @@ export class Engine {
       },
       onJoined: (ack, rejoin) => {
         set({ phase: 'room', joinStatus: 'idle', signaling: 'connected', room: { id: ack.roomId, adminId: ack.adminId, requireApproval: ack.requireApproval, hasPassword: ack.hasPassword } });
-        if (rejoin) this.toast('success', 'Reconnected to the signaling server.');
         this.noteAdmin(ack.adminId);
         const peers: Record<string, UiPeer> = {};
         for (const p of ack.peers) peers[p.peerId] = this.uiPeer(p, 'connecting');
@@ -851,6 +850,7 @@ export class Engine {
   }
 
   toast(kind: Toast['kind'], text: string) {
+    if (get().toasts.some((t) => t.text === text)) return;
     const id = randomId();
     set((s) => ({ toasts: [...s.toasts.slice(-3), { id, kind, text }] }));
     setTimeout(() => set((s) => ({ toasts: s.toasts.filter((t) => t.id !== id) })), kind === 'error' ? 8000 : 4500);

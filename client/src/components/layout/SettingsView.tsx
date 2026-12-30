@@ -20,19 +20,20 @@ function Section({ title, icon, children }: { title: string; icon: ReactNode; ch
   );
 }
 
-function Row({ label, hint, children }: { label: string; hint?: string; children: ReactNode }) {
+function Row({ label, hint, children, tap }: { label: string; hint?: string; children: ReactNode; tap?: boolean }) {
+  const Tag = tap ? 'label' : 'div';
   return (
-    <div className="flex items-center justify-between gap-4">
+    <Tag className={cx('flex items-center justify-between gap-4', tap && 'min-h-11 cursor-pointer')}>
       <div className="min-w-0">
         <div className="text-sm">{label}</div>
         {hint && <div className="text-xs text-muted">{hint}</div>}
       </div>
       {children}
-    </div>
+    </Tag>
   );
 }
 
-const numInput = 'h-9 w-24 rounded-lg border border-line bg-surface-2 px-2 text-right text-sm';
+const numInput = 'h-9 w-24 pointer-coarse:h-11 rounded-lg border border-line bg-surface-2 px-2 text-right text-sm';
 
 export function SettingsView() {
   const settings = useApp((s) => s.settings);
@@ -51,10 +52,10 @@ export function SettingsView() {
   const cacheBytes = storage.replicas.reduce((n, r) => n + r.size, 0);
 
   return (
-    <div className="space-y-4 p-4">
+    <div className="min-w-0 space-y-4 p-4 pb-[max(1rem,calc(env(safe-area-inset-bottom)+0.5rem))]">
       {isAdmin && room && (
         <Section title="Host controls" icon={<Crown size={16} className="text-amber-500" />}>
-          <Row label="Require approval for new people" hint="New devices must be approved by you before entering the room.">
+          <Row tap label="Require approval for new people" hint="New devices must be approved by you before entering the room.">
             <Switch
               checked={room.requireApproval}
               onChange={(v) => engine.updateRoomConfig({ requireApproval: v })}
@@ -68,7 +69,7 @@ export function SettingsView() {
               </span>
               <Pill tone={room.hasPassword ? 'brand' : 'neutral'}>{room.hasPassword ? 'Password active' : 'No password'}</Pill>
             </div>
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <input
                 type="password"
                 autoComplete="new-password"
@@ -76,12 +77,12 @@ export function SettingsView() {
                 maxLength={128}
                 onChange={(e) => setPwDraft(e.target.value)}
                 placeholder={room.hasPassword ? 'Enter new password…' : 'Set a room password…'}
-                className="h-9 min-w-0 flex-1 rounded-lg border border-line bg-surface-2 px-3 text-sm"
+                className="h-9 min-w-0 flex-1 basis-full rounded-lg border border-line bg-surface-2 px-3 sm:basis-0 text-sm pointer-coarse:h-11"
                 aria-label="Room password"
                 data-testid="host-password-input"
               />
               <Button
-                size="sm"
+                size="sm" className="pointer-coarse:min-h-11"
                 variant="primary"
                 disabled={!pwDraft.trim()}
                 onClick={() => {
@@ -94,7 +95,7 @@ export function SettingsView() {
               </Button>
               {room.hasPassword && (
                 <Button
-                  size="sm"
+                  size="sm" className="pointer-coarse:min-h-11"
                   variant="danger"
                   onClick={() => {
                     engine.updateRoomConfig({ password: null });
@@ -112,13 +113,14 @@ export function SettingsView() {
               <div className="text-xs font-medium text-muted">People in room ({peers.length})</div>
               <div className="space-y-1.5">
                 {peers.map((p) => (
-                  <div key={p.peerId} className="flex items-center justify-between gap-2 rounded-lg bg-surface-2 px-2.5 py-1.5 text-sm">
+                  <div key={p.peerId} className="flex items-center justify-between gap-2 rounded-lg bg-surface-2 px-2.5 py-1.5 text-sm pointer-coarse:py-2">
                     <div className="flex min-w-0 items-center gap-2">
                       <Avatar id={p.peerId} name={p.name} size={26} />
                       <span className="truncate font-medium">{p.name}</span>
                     </div>
                     <Button
                       size="sm"
+                      className="shrink-0 pointer-coarse:min-h-11"
                       variant="danger"
                       onClick={() => engine.kickPeer(p.peerId)}
                       data-testid={`kick-${p.peerId}`}
@@ -141,7 +143,7 @@ export function SettingsView() {
             onChange={(e) => setNameDraft(e.target.value)}
             onBlur={() => nameDraft.trim() && nameDraft !== name && void engine.setName(nameDraft)}
             onKeyDown={(e) => e.key === 'Enter' && (e.target as HTMLInputElement).blur()}
-            className="h-9 w-40 rounded-lg border border-line bg-surface-2 px-2 text-sm"
+            className="h-9 w-36 min-w-0 rounded-lg border border-line bg-surface-2 px-2 text-sm pointer-coarse:h-11 sm:w-40"
             aria-label="Display name"
           />
         </Row>
@@ -166,14 +168,14 @@ export function SettingsView() {
                   applyTheme(k);
                   void engine.updateSettings({ theme: k });
                 }}
-                className={cx('flex h-8 w-9 items-center justify-center rounded-md', settings.theme === k ? 'bg-surface shadow-card' : 'text-muted')}
+                className={cx('flex h-8 w-9 items-center justify-center rounded-md pointer-coarse:h-10 pointer-coarse:w-11', settings.theme === k ? 'bg-surface shadow-card' : 'text-muted')}
               >
                 <Icon size={15} />
               </button>
             ))}
           </div>
         </Row>
-        <Row label="Show image previews" hint="Small thumbnails embedded in posts.">
+        <Row tap label="Show image previews" hint="Small thumbnails embedded in posts.">
           <Switch checked={settings.showThumbnails} onChange={(v) => void engine.updateSettings({ showThumbnails: v })} label="Show image previews" />
         </Row>
       </Section>
@@ -183,7 +185,7 @@ export function SettingsView() {
           <select
             value={settings.chunkSize}
             onChange={(e) => void engine.updateSettings({ chunkSize: Number(e.target.value) })}
-            className="h-9 rounded-lg border border-line bg-surface-2 px-2 text-sm"
+            className="h-9 rounded-lg border border-line bg-surface-2 px-2 text-sm pointer-coarse:h-11"
             aria-label="Chunk size"
           >
             {[16, 32, 64, 128].map((k) => (
@@ -214,48 +216,48 @@ export function SettingsView() {
       </Section>
 
       <Section title="Sharing & storage" icon={<Shield size={16} />}>
-        <Row label="Allow keeping files to share" hint="Opt-in per download via “Keep sharing this file”.">
+        <Row tap label="Allow keeping files to share" hint="Opt-in per download via “Keep sharing this file”.">
           <Switch checked={settings.replicationEnabled} onChange={(v) => void engine.updateSettings({ replicationEnabled: v })} label="Allow keeping files to share" />
         </Row>
         <Row label="Cache limit (MB)">
           <input type="number" min={0} value={settings.storageLimitMB} onChange={(e) => void engine.updateSettings({ storageLimitMB: Math.max(0, +e.target.value || 0) })} className={numInput} aria-label="Cache limit in MB" />
         </Row>
         <div className="rounded-lg bg-surface-2 p-3 text-xs">
-          <div className="flex justify-between">
+          <div className="flex justify-between gap-3">
             <span className="text-muted">Browser storage used (all LANShare data)</span>
             <span>
               {formatBytes(storage.usage)}
               {storage.quota > 0 && ` of ${formatBytes(storage.quota)}`}
             </span>
           </div>
-          <div className="mt-1 flex justify-between">
+          <div className="mt-1 flex justify-between gap-3">
             <span className="text-muted">Shared copies you keep</span>
             <span>
               {storage.replicas.length} · {formatBytes(cacheBytes)}
             </span>
           </div>
-          <div className="mt-1 flex items-center justify-between">
+          <div className="mt-1 flex items-center justify-between gap-3 text-right">
             <span className="text-muted">Persistent storage</span>
             <span>{storage.persisted ? 'granted' : 'not granted (browser may evict)'}</span>
           </div>
         </div>
         {storage.replicas.map((r) => (
           <div key={r.fileId} className="flex items-center justify-between gap-2 text-sm">
-            <span className="min-w-0 truncate" title={r.name}>
+            <span className="min-w-0 flex-1 truncate" title={r.name}>
               {r.name} <span className="text-xs text-muted">{formatBytes(r.size)}</span>
             </span>
-            <Button size="sm" variant="ghost" onClick={() => void engine.stopSharing(r.fileId)}>
+            <Button size="sm" variant="ghost" className="pointer-coarse:min-h-11" onClick={() => void engine.stopSharing(r.fileId)}>
               Stop sharing
             </Button>
           </div>
         ))}
         <div className="flex flex-wrap gap-2">
           {!storage.persisted && (
-            <Button size="sm" onClick={() => void engine.requestPersistent()}>
+            <Button size="sm" className="pointer-coarse:min-h-11" onClick={() => void engine.requestPersistent()}>
               Request persistent storage
             </Button>
           )}
-          <Button size="sm" onClick={() => void engine.clearCache()} disabled={!storage.replicas.length}>
+          <Button size="sm" className="pointer-coarse:min-h-11" onClick={() => void engine.clearCache()} disabled={!storage.replicas.length}>
             Remove all cached copies
           </Button>
         </div>

@@ -75,14 +75,14 @@ export const MessageBubble = memo(function MessageBubble({ rec, own, showName }:
 
   return (
     <div className={cx('group flex', own ? 'justify-end' : 'justify-start')} data-testid="message" data-own={own}>
-      <div ref={bubbleRef} className={cx('relative max-w-[88%] min-w-0 rounded-2xl px-3 py-2 shadow-card sm:max-w-[72%]', own ? 'rounded-br-md bg-bubble-me' : 'rounded-bl-md bg-bubble-other')}>
+      <div ref={bubbleRef} className={cx('relative max-w-[88%] min-w-0 overflow-hidden rounded-2xl px-3 py-2 shadow-card [-webkit-touch-callout:none] sm:max-w-[72%]', own ? 'rounded-br-md bg-bubble-me' : 'rounded-bl-md bg-bubble-other')}>
         {showName && !own && (
           <div className="mb-0.5 truncate text-xs font-semibold" style={{ color: nameColorFor(rec.authorId) }}>
             {rec.authorName}
           </div>
         )}
         {rec.files && (
-          <div className="mb-1 flex flex-col gap-2">
+          <div className="mb-1 flex min-w-0 flex-col gap-2 [&_img]:max-w-full [&_video]:max-w-full">
             {rec.files.map((f) => (
               <FileCard key={f.fileId} meta={f} onDetails={() => setDetails(f.fileId)} />
             ))}
@@ -98,7 +98,7 @@ export const MessageBubble = memo(function MessageBubble({ rec, own, showName }:
             aria-label="Message options"
             aria-expanded={menu}
             onClick={toggleMenu}
-            className="-my-1 rounded-full p-1 opacity-60 transition-opacity hover:bg-black/5 hover:opacity-100 focus-visible:opacity-100 sm:opacity-0 sm:group-hover:opacity-70 dark:hover:bg-white/10"
+            className="-my-3 -mr-1.5 inline-flex h-11 w-9 touch-manipulation items-center justify-center rounded-full opacity-60 select-none sm:-my-1 sm:mr-0 sm:h-auto sm:w-auto sm:p-1 transition-opacity hover:bg-black/5 hover:opacity-100 focus-visible:opacity-100 sm:opacity-0 sm:group-hover:opacity-70 dark:hover:bg-white/10"
           >
             <MoreVertical size={14} />
           </button>
@@ -108,7 +108,7 @@ export const MessageBubble = memo(function MessageBubble({ rec, own, showName }:
             <div className="fixed inset-0 z-40" onClick={() => setMenuPos(null)} aria-hidden />
             <div
               style={menuPos}
-              className="pop fixed z-50 w-56 rounded-xl border border-line bg-surface p-1 text-sm shadow-xl"
+              className="pop fixed z-50 w-56 max-w-[calc(100vw-1.5rem)] rounded-xl border border-line bg-surface p-1 text-sm shadow-xl"
               role="menu"
             >
               {rec.text && (
@@ -148,7 +148,7 @@ export const MessageBubble = memo(function MessageBubble({ rec, own, showName }:
 
 function MenuItem({ icon, children, onClick, danger }: { icon: React.ReactNode; children: React.ReactNode; onClick: () => void; danger?: boolean }) {
   return (
-    <button type="button" role="menuitem" onClick={onClick} className={cx('flex min-h-10 w-full items-center gap-2.5 rounded-lg px-3 text-left hover:bg-surface-2', danger && 'text-danger')}>
+    <button type="button" role="menuitem" onClick={onClick} className={cx('flex min-h-11 w-full touch-manipulation items-center gap-2.5 rounded-lg px-3 text-left select-none hover:bg-surface-2', danger && 'text-danger')}>
       {icon}
       {children}
     </button>

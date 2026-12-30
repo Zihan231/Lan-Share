@@ -39,7 +39,7 @@ export function PeerList() {
         </EmptyState>
       )}
       {sorted.map((p) => (
-        <button key={p.peerId} type="button" onClick={() => setSelected(p.peerId)} className="flex items-center gap-3 rounded-xl px-2 py-2 text-left transition-colors hover:bg-surface-2" data-testid="peer-row" data-conn={p.conn}>
+        <button key={p.peerId} type="button" onClick={() => setSelected(p.peerId)} className="flex min-h-11 w-full items-center gap-3 rounded-xl px-2 py-2 text-left transition-colors hover:bg-surface-2 active:bg-surface-2" data-testid="peer-row" data-conn={p.conn}>
           <Avatar id={p.peerId} name={p.name} status={p.conn === 'connected' ? 'online' : p.conn === 'connecting' || p.conn === 'reconnecting' ? 'connecting' : 'offline'} />
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-1.5">
@@ -78,7 +78,7 @@ function PeerDetails({ peer, isAdmin, onClose }: { peer: UiPeer; isAdmin: boolea
       <dl className="mt-4 space-y-2 text-sm">
         <div>
           <dt className="text-xs text-muted">Safety code (derived from their public key)</dt>
-          <dd className="font-mono text-base tracking-wide" data-testid="peer-fingerprint">
+          <dd className="font-mono text-base tracking-wide break-words" data-testid="peer-fingerprint">
             {live.fingerprint}
           </dd>
         </div>
@@ -90,11 +90,11 @@ function PeerDetails({ peer, isAdmin, onClose }: { peer: UiPeer; isAdmin: boolea
       <p className="mt-3 rounded-lg bg-surface-2 p-3 text-xs text-muted">
         Display names are not identities: anyone can pick any name. The safety code is tied to the cryptographic key that signs every message and authenticates the connection. Compare it in person (or over a call) before marking someone as trusted.
       </p>
-      <label className="mt-4 flex items-center justify-between gap-3 text-sm">
+      <label className="mt-4 flex min-h-11 items-center justify-between gap-3 text-sm">
         <span>Mark as trusted</span>
         <Switch checked={live.trusted} onChange={(v) => engine.setTrusted(live.peerId, v)} label="Mark as trusted" />
       </label>
-      <div className="mt-4 flex items-center justify-between gap-2">
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-2 pb-[env(safe-area-inset-bottom)]">
         {isAdmin ? (
           <Button
             variant="danger"

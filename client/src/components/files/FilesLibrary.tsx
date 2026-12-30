@@ -63,12 +63,12 @@ export function FilesLibrary() {
             value={q}
             onChange={(e) => setQ(e.target.value)}
             placeholder="Search files"
-            className="h-10 w-full rounded-lg border border-line bg-surface-2 pr-3 pl-9 text-sm outline-none focus:border-brand"
+            className="h-10 w-full rounded-lg border border-line bg-surface-2 pr-3 pl-9 text-sm outline-none focus:border-brand pointer-coarse:h-11"
             data-testid="file-search"
           />
         </label>
         <div className="flex gap-2">
-          <select aria-label="Filter by type" value={kind} onChange={(e) => setKind(e.target.value as FileKind | 'all')} className="h-9 min-w-0 flex-1 rounded-lg border border-line bg-surface-2 px-2 text-sm">
+          <select aria-label="Filter by type" value={kind} onChange={(e) => setKind(e.target.value as FileKind | 'all')} className="h-9 min-w-0 flex-1 rounded-lg border border-line bg-surface-2 px-2 text-sm pointer-coarse:h-11">
             <option value="all">All types</option>
             {kinds.map((k) => (
               <option key={k} value={k}>
@@ -76,14 +76,14 @@ export function FilesLibrary() {
               </option>
             ))}
           </select>
-          <select aria-label="Sort" value={sort} onChange={(e) => setSort(e.target.value as Sort)} className="h-9 min-w-0 flex-1 rounded-lg border border-line bg-surface-2 px-2 text-sm">
+          <select aria-label="Sort" value={sort} onChange={(e) => setSort(e.target.value as Sort)} className="h-9 min-w-0 flex-1 rounded-lg border border-line bg-surface-2 px-2 text-sm pointer-coarse:h-11">
             <option value="newest">Newest</option>
             <option value="oldest">Oldest</option>
             <option value="size">Largest</option>
           </select>
         </div>
-        <label className="flex items-center gap-2 text-xs text-muted">
-          <input type="checkbox" checked={onlyDupes} onChange={(e) => setOnlyDupes(e.target.checked)} className="h-4 w-4 accent-[var(--brand)]" />
+        <label className="flex min-h-6 items-center gap-2 text-xs text-muted pointer-coarse:min-h-11">
+          <input type="checkbox" checked={onlyDupes} onChange={(e) => setOnlyDupes(e.target.checked)} className="h-5 w-5 shrink-0 accent-[var(--brand)]" />
           Only show identical files (same SHA-256)
         </label>
       </div>
@@ -97,7 +97,7 @@ export function FilesLibrary() {
         </div>
       )}
 
-      <div className="scroll-thin flex-1 space-y-2 overflow-y-auto p-3">
+      <div className="scroll-thin min-w-0 flex-1 space-y-2 overflow-y-auto p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
         {entries.length === 0 && (
           <EmptyState icon={<FolderOpen size={26} />} title="No files shared yet">
             Files posted to the room show up here. They stay on the sender's device until you download them.
@@ -147,7 +147,7 @@ export function FileDetails({ entry, identical, onClose }: { entry: Entry; ident
   return (
     <Modal title="File details" onClose={onClose} wide>
       <FileCard meta={meta} />
-      <dl className="mt-4 grid grid-cols-[7rem_1fr] gap-x-3 gap-y-2 text-sm">
+      <dl className="mt-4 grid grid-cols-[5.5rem_minmax(0,1fr)] gap-x-3 sm:grid-cols-[7rem_minmax(0,1fr)] gap-y-2 text-sm">
         <dt className="text-muted">Shared by</dt>
         <dd>{record.authorName}</dd>
         <dt className="text-muted">Posted</dt>
@@ -167,7 +167,7 @@ export function FileDetails({ entry, identical, onClose }: { entry: Entry; ident
         </dt>
         <dd className="font-mono text-xs break-all">
           {meta.sha256}{' '}
-          <button type="button" aria-label="Copy checksum" className="ml-1 inline-flex align-middle text-muted hover:text-ink" onClick={() => void navigator.clipboard?.writeText(meta.sha256)}>
+          <button type="button" aria-label="Copy checksum" className="ml-1 inline-flex h-8 w-8 items-center justify-center align-middle text-muted hover:text-ink" onClick={() => void navigator.clipboard?.writeText(meta.sha256)}>
             <Copy size={13} />
           </button>
         </dd>
@@ -186,7 +186,7 @@ export function FileDetails({ entry, identical, onClose }: { entry: Entry; ident
           </ul>
         </div>
       )}
-      <div className="mt-5 flex flex-wrap gap-2 border-t border-line pt-4">
+      <div className="mt-5 flex flex-col gap-2 border-t border-line pt-4 sm:flex-row sm:flex-wrap [&>button]:w-full sm:[&>button]:w-auto">
         {avail?.local && (
           <Button
             onClick={() => {

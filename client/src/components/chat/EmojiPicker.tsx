@@ -21,7 +21,7 @@ export function EmojiPicker({ onPick }: { onPick: (emoji: string) => void }) {
   const [group, setGroup] = useState(GROUPS[0].id);
   const g = GROUPS.find((x) => x.id === group)!;
   return (
-    <div className="pop w-[19rem] max-w-[calc(100vw-2rem)] rounded-xl border border-line bg-surface p-2 shadow-2xl" role="dialog" aria-label="Emoji picker">
+    <div className="pop w-full max-w-full rounded-t-2xl border border-line bg-surface p-2 shadow-2xl select-none sm:w-[19rem] sm:rounded-xl" role="dialog" aria-label="Emoji picker" onMouseDown={(e) => e.preventDefault()}>
       <div className="mb-1 flex gap-1 border-b border-line pb-1" role="tablist">
         {GROUPS.map((x) => (
           <button
@@ -32,15 +32,15 @@ export function EmojiPicker({ onPick }: { onPick: (emoji: string) => void }) {
             aria-label={x.label}
             title={x.label}
             onClick={() => setGroup(x.id)}
-            className={cx('flex h-8 flex-1 items-center justify-center rounded-md text-lg', x.id === group ? 'bg-brand-soft' : 'hover:bg-surface-2')}
+            className={cx('flex h-11 flex-1 touch-manipulation items-center justify-center rounded-md text-lg sm:h-8', x.id === group ? 'bg-brand-soft' : 'hover:bg-surface-2')}
           >
             {x.icon}
           </button>
         ))}
       </div>
-      <div className="scroll-thin grid h-52 grid-cols-8 content-start gap-0.5 overflow-y-auto">
+      <div className="scroll-thin grid h-[min(13rem,35dvh)] grid-cols-7 content-start gap-0.5 overflow-y-auto overscroll-contain sm:grid-cols-8">
         {split(g.emojis).map((e, i) => (
-          <button key={e + i} type="button" onClick={() => onPick(e)} className="flex h-9 items-center justify-center rounded-md text-xl hover:bg-surface-2" aria-label={`Insert ${e}`}>
+          <button key={e + i} type="button" onClick={() => onPick(e)} className="flex h-11 touch-manipulation items-center justify-center rounded-md text-xl hover:bg-surface-2 sm:h-9" aria-label={`Insert ${e}`}>
             {e}
           </button>
         ))}

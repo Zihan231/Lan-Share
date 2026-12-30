@@ -38,10 +38,10 @@ export function ProgressLine({ t }: { t: TransferView }) {
     t.state === 'queued' ? 'Waiting in queue…' : t.state === 'requesting' ? 'Contacting peer…' : t.state === 'verifying' ? 'Verifying SHA-256…' : `${pct}% · ${formatBytes(t.bytes)} of ${formatBytes(t.size)}`;
   return (
     <div className="mt-2" data-testid="transfer-progress">
-      <div className="h-1.5 overflow-hidden rounded-full bg-line" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}>
+      <div className="h-2 overflow-hidden rounded-full bg-line" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}>
         <div className="h-full rounded-full bg-brand transition-[width] duration-200" style={{ width: `${pct}%` }} />
       </div>
-      <div className="mt-1 flex flex-wrap items-center justify-between gap-x-3 text-[11px] text-muted">
+      <div className="mt-1 flex flex-wrap items-center justify-between gap-x-3 text-xs text-muted">
         <span>{label}</span>
         {(t.state === 'receiving' || t.state === 'sending') && (
           <span>
@@ -76,7 +76,7 @@ export function FileCard({ meta, onDetails }: { meta: FileMeta; onDetails?: () =
       <div className="flex items-start gap-3">
         <FileIcon name={meta.name} mime={meta.mime} />
         <div className="min-w-0 flex-1">
-          <button type="button" onClick={onDetails} className="block max-w-full truncate text-left text-sm font-semibold hover:underline" title={meta.name}>
+          <button type="button" onClick={onDetails} className="block min-h-6 max-w-full truncate text-left text-sm font-semibold hover:underline pointer-coarse:min-h-8" title={meta.name}>
             {meta.name}
           </button>
           <div className="text-xs text-muted">{formatBytes(meta.size)}</div>
@@ -106,7 +106,7 @@ export function FileCard({ meta, onDetails }: { meta: FileMeta; onDetails?: () =
             <Share2 size={12} /> {u.state === 'queued' ? 'Queued for' : 'Sending to'} {peers[u.peerId]?.name ?? 'peer'}
           </span>
           <ProgressLine t={u} />
-          <button type="button" onClick={() => engine.cancelTransfer(u.id)} className="mt-1 text-[11px] text-danger underline">
+          <button type="button" onClick={() => engine.cancelTransfer(u.id)} className="mt-1 inline-flex min-h-8 items-center text-[11px] text-danger underline pointer-coarse:min-h-11">
             Stop sending
           </button>
         </div>
@@ -114,18 +114,18 @@ export function FileCard({ meta, onDetails }: { meta: FileMeta; onDetails?: () =
 
       <div className="mt-3 flex flex-wrap items-center gap-2">
         {active ? (
-          <Button size="sm" variant="danger" onClick={() => engine.cancelTransfer(down.id)} data-testid="cancel-download">
+          <Button size="sm" variant="danger" className="pointer-coarse:min-h-11" onClick={() => engine.cancelTransfer(down.id)} data-testid="cancel-download">
             <X size={14} /> Cancel
           </Button>
         ) : (
-          <Button size="sm" variant="primary" disabled={!info.canDownload} onClick={() => void engine.download(meta.fileId, keep)} data-testid="download-btn">
+          <Button size="sm" variant="primary" className="pointer-coarse:min-h-11" disabled={!info.canDownload} onClick={() => void engine.download(meta.fileId, keep)} data-testid="download-btn">
             {info.isLocal ? <HardDriveDownload size={14} /> : <Download size={14} />}
             {info.isLocal ? 'Save a copy' : failed ? 'Retry download' : 'Download'}
           </Button>
         )}
         {replication && !info.isLocal && !active && info.canDownload && (
-          <label className="flex cursor-pointer items-center gap-1.5 text-xs text-muted">
-            <input type="checkbox" checked={keep} onChange={(e) => setKeep(e.target.checked)} className={cx('h-4 w-4 accent-[var(--brand)]')} data-testid="keep-sharing" />
+          <label className="flex min-h-6 cursor-pointer items-center gap-2 text-xs text-muted pointer-coarse:min-h-11">
+            <input type="checkbox" checked={keep} onChange={(e) => setKeep(e.target.checked)} className={cx('h-5 w-5 shrink-0 accent-[var(--brand)]')} data-testid="keep-sharing" />
             Keep sharing this file
           </label>
         )}
