@@ -1,6 +1,10 @@
 {
   "version": 1,
   "entries": {
+    "459c54e5f35d6a58dcd90d2aecc21fa6d1f35d241bc5b134c506f87dc7b6d67b": {
+      "last_emitted_at_ms": 1798637704592,
+      "message": "Combine searches in parallel when investigating multiple patterns."
+    },
     "79a93d4a2f8f50b95f852280616242fee1855dc99a3c75211917f55e72e95fae": {
       "last_emitted_at_ms": 1798637315273,
       "message": "Use parallel execution for independent tasks. Use run_in_background for long operations (npm install, builds, tests)."
@@ -9,14 +13,10 @@
       "last_emitted_at_ms": 1798637305953,
       "message": "Read multiple files in parallel when possible for faster analysis."
     },
-    "459c54e5f35d6a58dcd90d2aecc21fa6d1f35d241bc5b134c506f87dc7b6d67b": {
-      "last_emitted_at_ms": 1798635946798,
-      "message": "Combine searches in parallel when investigating multiple patterns."
-    },
     "808cb04420bcb368ab4716038ddd950b51198d0402b6cf8e965d66ca42ebccbe": {
       "last_emitted_at_ms": 1798634839849,
       "message": "[SLOP WARNING] Detected fallback/workaround language in this tool input. Do not make potential slop: avoid ad-hoc fallback layers, workaround shims, or environment-specific patches unless explicitly justified. For architecture concerns, consult the architect for a concrete design first. If this seems environment-specific, ask the user to confirm constraints before proceeding.\n\nVerify changes work after editing. Test functionality before marking complete."
     }
   },
-  "updated_at": "2026-12-30T13:28:35.273Z"
+  "updated_at": "2026-12-30T13:35:04.592Z"
 }
