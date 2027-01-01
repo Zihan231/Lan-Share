@@ -3,7 +3,7 @@ import { useShallow } from 'zustand/react/shallow';
 import { Loader2, Paperclip, SendHorizontal, Smile, UploadCloud, X } from 'lucide-react';
 import { LIMITS } from '@lanshare/shared';
 import { engine, type PickedFile } from '../../services/app/Engine';
-import { useApp } from '../../stores/app';
+import { set, useApp } from '../../stores/app';
 import { formatBytes } from '../../utils/format';
 import { IconButton } from '../common/ui';
 import { FileIcon } from '../files/FileIcon';
@@ -57,7 +57,10 @@ export function Composer() {
       dragDepth.current = 0;
       setDragging(false);
       const files = Array.from(e.dataTransfer?.files ?? []);
-      if (files.length) addFiles(files.map((file) => ({ file })));
+      if (!files.length) return;
+      addFiles(files.map((file) => ({ file })));
+      // Below 1280px an open panel covers the chat (see RoomPage): close it so the attached files are visible.
+      if (!window.matchMedia('(min-width: 1280px)').matches) set({ panel: null });
     };
     window.addEventListener('dragenter', enter);
     window.addEventListener('dragleave', leave);
@@ -119,7 +122,7 @@ export function Composer() {
   return (
     <div className="relative shrink-0 border-t border-line bg-surface safe-bottom">
       {dragging && (
-        <div className="pointer-events-none fixed inset-0 z-40 flex items-center justify-center bg-brand/15 backdrop-blur-[2px]" aria-hidden>
+        <div className="pointer-events-none fixed inset-0 z-[70] flex items-center justify-center bg-brand/15 backdrop-blur-[2px]" data-testid="drop-overlay" aria-hidden>
           <div className="flex flex-col items-center gap-2 rounded-2xl border-2 border-dashed border-brand bg-surface px-10 py-8 shadow-xl">
             <UploadCloud size={36} className="text-brand" />
             <p className="font-semibold">Drop files to share with the room</p>

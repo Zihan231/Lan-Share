@@ -295,7 +295,35 @@ try {
     await tab2.close();
   });
 
-  await r.step('20. no uncaught page errors in any session', async () => {
+  await r.step('20. dragging files shows the drop overlay above an open panel, and dropping reveals the attached files', async () => {
+    const { file } = makeFile(tmp, 'dropped.bin', 50_000);
+    const frank = await mkUser('Frank', HTTP, { viewport: { width: 1100, height: 800 } }); // panel covers the chat below 1280px
+    await frank.join();
+    await frank.joined();
+    const p = frank.page;
+    await p.getByRole('button', { name: /Shared files/i }).first().click();
+    await p.getByTestId('panel-files').waitFor();
+    const cdp = await frank.ctx.newCDPSession(p);
+    const drag = (type) => cdp.send('Input.dispatchDragEvent', { type, x: 800, y: 300, data: { items: [], files: [file], dragOperationsMask: 1 } });
+    await drag('dragEnter');
+    await drag('dragOver');
+    const overlay = p.getByTestId('drop-overlay');
+    await overlay.waitFor({ timeout: 5000 });
+    const onTop = await overlay.evaluate((el) => {
+      el.style.pointerEvents = 'auto'; // the overlay ignores the pointer, which would hide it from elementFromPoint
+      const hit = document.elementFromPoint(800, 300);
+      el.style.pointerEvents = '';
+      return el.contains(hit);
+    });
+    assert.equal(onTop, true, 'overlay must be painted above the panel');
+    await drag('dragOver'); // a real drag keeps sending dragover; Chrome only drops after one was accepted
+    await drag('drop');
+    await overlay.waitFor({ state: 'detached', timeout: 5000 });
+    await p.getByTestId('panel-files').waitFor({ state: 'detached', timeout: 5000 });
+    assert.match(await p.getByTestId('pending-files').innerText(), /dropped\.bin/);
+  });
+
+  await r.step('21. no uncaught page errors in any session', async () => {
     const errs = users.flatMap((u) => u.errors.map((e) => `${u.name}: ${e}`)).filter((e) => !/WebSocket|socket\.io|ERR_CONNECTION|Failed to load resource|net::/i.test(e));
     assert.deepEqual(errs, []);
   });
